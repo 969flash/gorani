@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=202611272215">
+<link rel="stylesheet" href="../assets/style.css?v=202611280900">
 <style>
   /* 계정 페이지 — 웹 로그인(구글)과 계정별 생성 기록(3D 프로그램별). Firebase는 assets/account.js·tools/account, 설계는 gorani-plugin docs/account_plan.md '생성 기록' */
   [hidden] { display: none !important; }   /* display를 준 칸(.state·.banner·label)도 hidden이면 숨긴다 */
@@ -120,7 +120,7 @@
   .ask .btn { height: 38px; padding: 0 16px; font-size: 14px; }
   .btn.danger-go { background: #B3261E; border-color: #B3261E; color: #FFFFFF; }
   .btn.danger-go:hover { background: #9A1F19; }
-  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 14px; line-height: 20px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; width: max-content; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 14px; line-height: 20px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
   @media (max-width: 640px) {

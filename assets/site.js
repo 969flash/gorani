@@ -52,12 +52,12 @@
     if (e.key === "Escape" && open) { closePops(); open.querySelector("summary").focus(); }
   });
 
-  // ── 머리줄 계정: 회원 API를 배포했을 때만 보인다(assets/account.js). 손님은 검은 [로그인](눈에 띄게), 로그인했으면 꽉 찬 사람 아이콘 → 계정 페이지 ──
+  // ── 머리줄 계정: 회원 API를 배포했을 때만 보인다(assets/account.js). 손님은 검은 알약 [로그인], 로그인했으면 이메일 첫 글자를 넣은 검은 원 → 계정 페이지 ──
   var accountLink = document.querySelector(".account-link");
   if (accountLink && window.GoraniAccount && window.GoraniAccount.ready) {
     var signed = window.GoraniAccount.saved();
     if (signed) {
-      accountLink.querySelector("use").setAttribute("href", "#i-user-on");
+      accountLink.querySelector(".account-label").textContent = (signed.email || "?").charAt(0).toUpperCase();
       accountLink.classList.add("signed-in");
       accountLink.setAttribute("aria-label", accountLink.getAttribute("data-account") + " · " + signed.email);
       accountLink.title = signed.email;

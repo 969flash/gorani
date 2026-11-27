@@ -77,16 +77,18 @@ h1, h2, h3, p, ol, ul, figure { margin: 0; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .icon-btn svg { width: 15px; height: 15px; }   /* 꽉 찬 GitHub 로고를 선 아이콘(지구본·메뉴)과 같은 무게로 */
 .top-tools { display: flex; align-items: center; gap: 8px; }   /* GitHub·언어·(좁은 화면) 메뉴 버튼 묶음 */
-/* 머리줄 계정(회원 API를 배포했을 때만 — assets/account.js): 로그인하면 GitHub·언어와 같은 테두리 아이콘(꽉 찬 사람) → 계정 페이지.
-   홈에서 로그인하지 않았으면(.cta) 검은 바탕 [사람 로그인]으로 눈에 띄게 — 주 버튼(.btn.go)과 같은 색 */
-.account-link svg { width: 17px; height: 17px; }   /* 지구본·메뉴와 같은 선 아이콘 크기 */
-.account-link.signed-in { color: var(--ink); }
+/* 머리줄 계정(회원 API를 배포했을 때만 — assets/account.js): 머리줄 맨 오른쪽(좁은 화면은 메뉴 앞).
+   로그인하지 않았으면(.cta) 검은 바탕 [사람 로그인], 로그인했으면(.signed-in) 이메일 첫 글자를 넣은 검은 원 — 주 버튼(.btn.go)과 같은 색 */
 .account-label { display: none; }
-.account-link.cta { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 12px 0 10px; border-color: var(--ink); background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.account-link.cta:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); color: var(--on-ink); }
+.account-link.cta, .account-link.signed-in { border-color: var(--ink); background: var(--ink); color: var(--on-ink); text-decoration: none; }
+.account-link.cta:hover, .account-link.signed-in:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); color: var(--on-ink); }
+.account-link.cta { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 12px 0 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .account-link.cta svg { width: 15px; height: 15px; }
-.account-link.cta .account-label { display: inline; }
+.account-link.signed-in { width: 30px; height: 30px; border-radius: 50%; font-size: 14px; font-weight: 700; }   /* 꽉 찬 원은 테두리 아이콘(32px)보다 커 보여 조금 작게 */
+.account-link.signed-in svg { display: none; }
+.account-link.cta .account-label, .account-link.signed-in .account-label { display: inline; }
 .account-link[hidden] { display: none; }
+@media (max-width: 359px) { .account-link.cta svg { display: none; } }   /* 320px 화면: 글자만 — 메뉴 버튼이 밀려나지 않게 */
 .language-switch { position: relative; }
 .icon-btn, .language-switch summary, .menu-switch summary { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--hair); border-radius: 8px; color: var(--ink-2); cursor: pointer; list-style: none; font-size: 20px; line-height: 1; }
 .language-switch summary::-webkit-details-marker, .menu-switch summary::-webkit-details-marker { display: none; }

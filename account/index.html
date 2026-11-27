@@ -142,7 +142,6 @@
   <symbol id="i-star-on" viewBox="0 0 16 16"><path d="M8 1.9l1.8 3.75 4.1.55-3 2.85.75 4.05L8 11.15 4.35 13.1l.75-4.05-3-2.85 4.1-.55z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
   <symbol id="i-edit" viewBox="0 0 16 16"><path d="M10.6 2.6l2.8 2.8-7.9 7.9-3.4.6.6-3.4z M9.2 4l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.75" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M2.75 13.5c.6-2.6 2.7-4.25 5.25-4.25s4.65 1.65 5.25 4.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></symbol>
-  <symbol id="i-user-on" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3" fill="currentColor"/><path d="M2.5 13.75c.6-2.85 2.85-4.75 5.5-4.75s4.9 1.9 5.5 4.75z" fill="currentColor"/></symbol>
   <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M2.5 8h11M8 2.25c1.55 1.55 2.25 3.35 2.25 5.75S9.55 12.2 8 13.75C6.45 12.2 5.75 10.4 5.75 8S6.45 3.8 8 2.25Z" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
   <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
@@ -152,12 +151,12 @@
     <a class="brand" id="home" href="../" aria-label="Gorani"><span class="mark" aria-hidden="true"></span>Gorani</a>
     <nav class="nav" id="nav"></nav>
     <div class="top-tools">
-      <a class="icon-btn account-link" id="acct-icon" href="./" aria-current="page"><svg aria-hidden="true"><use href="#i-user"/></svg></a>
       <a class="icon-btn" href="https://github.com/969flash/gorani-plugin" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
       <details class="language-switch" id="lang-switch">
         <summary><svg aria-hidden="true"><use href="#i-globe"/></svg></summary>
         <div class="language-menu" role="menu" id="lang-menu"></div>
       </details>
+      <a class="icon-btn account-link" id="acct-icon" href="./" aria-current="page"><svg aria-hidden="true"><use href="#i-user"/></svg><span class="account-label"></span></a>
       <details class="menu-switch" id="menu">
         <summary><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>
         <div class="language-menu menu-list" id="menu-list"></div>
@@ -344,11 +343,12 @@
     var open = pops.filter(function (d) { return d.open; })[0];
     if (e.key === "Escape" && open) { open.open = false; open.querySelector("summary").focus(); }
   });
-  // 계정 아이콘 — 손님은 사람 선, 로그인하면 꽉 찬 사람(홈 머리줄과 같다)
+  // 계정 버튼 — 손님은 검은 알약 [로그인], 로그인하면 이메일 첫 글자를 넣은 검은 원(홈 머리줄과 같다)
   function setAccountIcon(email) {
     var a = $("acct-icon");
     a.classList.toggle("signed-in", !!email);
-    a.querySelector("use").setAttribute("href", email ? "#i-user-on" : "#i-user");
+    a.classList.toggle("cta", !email);
+    a.querySelector(".account-label").textContent = email ? email.charAt(0).toUpperCase() : T.signIn;
     a.setAttribute("aria-label", email ? T.account + " · " + email : T.signIn);
     a.title = email || T.signIn;
   }

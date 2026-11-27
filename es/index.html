@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
 <link rel="alternate" type="text/plain" href="https://gorani.site/llms.txt">
 <title>Gorani: Terreno 3D y diagramas, fácil y rápido (plugin gratuito para Rhino, SketchUp y Blender)</title>
-<meta name="description" content="Elige un sitio y Gorani crea en 3D los edificios, calles y terreno del entorno, y guarda un plano base y mapas de análisis como archivos de Illustrator. Plugin gratuito para Rhino 7, 8 y 9, SketchUp y Blender.">
+<meta name="description" content="Elige un sitio y Gorani crea en 3D los edificios, calles y terreno del entorno, y guarda un plano base y mapas de análisis como archivos de Illustrator. Plugin gratuito para Rhino 7 y 8, SketchUp y Blender.">
 <link rel="canonical" href="https://gorani.site/es/">
 <link rel="alternate" hreflang="ko" href="https://gorani.site/">
 <link rel="alternate" hreflang="en" href="https://gorani.site/en/">
@@ -40,11 +40,11 @@
     {
       "@type": "SoftwareApplication",
       "name": "Gorani",
-      "description": "Elige un sitio y Gorani crea un modelo 3D de los edificios, calles, terreno y agua del entorno, y guarda un plano base de Illustrator por capas y mapas de análisis urbano. Plugin gratuito para Rhino 7, 8 y 9, SketchUp y Blender.",
+      "description": "Elige un sitio y Gorani crea un modelo 3D de los edificios, calles, terreno y agua del entorno, y guarda un plano base de Illustrator por capas y mapas de análisis urbano. Plugin gratuito para Rhino 7 y 8, SketchUp y Blender.",
       "applicationCategory": "DesignApplication",
-      "applicationSubCategory": "Rhino 7/8/9, SketchUp, Blender plugin",
+      "applicationSubCategory": "Rhino 7/8, SketchUp, Blender plugin",
       "operatingSystem": "Windows, macOS",
-      "softwareRequirements": "Rhinoceros 7, 8 o 9, SketchUp 2022 o posterior, Blender 4.2 o posterior",
+      "softwareRequirements": "Rhinoceros 7 o posterior, SketchUp 2022 o posterior, Blender 4.2 o posterior",
       "softwareVersion": "0.4.0",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -54,7 +54,6 @@
       "author": { "@type": "Person", "name": "969flash", "url": "https://github.com/969flash" },
       "featureList": [
         "Modelo 3D de edificios del entorno (altura según número de plantas), calles, terreno, agua, zonas verdes y ferrocarril",
-        "Modelo avanzado: pretiles, líneas de planta, marcas viales, árboles, vías y muros de contención (gratis al iniciar sesión con Google)",
         "Plano base de Illustrator (.ai) por capas",
         "Mapas de análisis como uso del suelo, zonificación y figura-fondo (SVG, AI)",
         "Tablas de parcelas y edificios (CSV)",
@@ -206,22 +205,6 @@
     </div>
   </section>
 
-  <section class="block soft" id="advanced" aria-labelledby="advanced-title">
-    <div class="wrap feature">
-      <div class="shot media-stack">
-        <img src="../assets/advanced-model.webp" width="1180" height="840" loading="lazy" alt="Vista isométrica de una manzana hecha con el modelo avanzado de Gorani: edificios con líneas de planta, árboles, vías y zonas verdes sobre el terreno.">
-      </div>
-      <div>
-        <span class="eyebrow">Modelo avanzado</span>
-        <h2 id="advanced-title">Con detalle, de los pretiles a los muros de contención</h2>
-        <p class="sub">Elige <span class="ui">Avanzado</span> en <span class="ui">Nivel</span> y marca los detalles que quieras. Es gratis al iniciar sesión con Google, y puedes probarlo 3 veces sin iniciar sesión.</p>
-        <ul class="tags" aria-label="Detalles del modelo avanzado">
-          <li>Pretiles</li><li>Líneas de planta</li><li>Marcas viales</li><li>Árboles</li><li>Vías</li><li>Muros de contención</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section class="block support" id="support" aria-labelledby="support-title">
     <div class="wrap">
       <div class="block-head">
@@ -231,7 +214,7 @@
         </div>
       </div>
       <ul class="hosts" aria-label="Programas compatibles">
-        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="../assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7 · 8 · 9</small></span></a></li>
+        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="../assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7 o posterior</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="sketchup"><img src="../assets/logo-sketchup.png" alt="" aria-hidden="true"><span><b>SketchUp</b><small>2022 o posterior</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="blender"><img src="../assets/logo-blender.png" alt="" aria-hidden="true"><span><b>Blender</b><small>4.2 o posterior</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="autocad"><img src="../assets/logo-autocad.png" alt="" aria-hidden="true"><span><b>AutoCAD</b><small>Plano 2D</small></span></a></li>
@@ -283,7 +266,7 @@
           </ol>
           <details class="faq-item install-help" id="install-help">
             <summary><h3>¿Error al instalar?</h3><span>Los firewalls de escuelas y oficinas pueden bloquear Rhino. Descarga el archivo y arrástralo a la ventana de Rhino.</span></summary>
-            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 · 9 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Cómo instalar en Rhino 7 para Mac">?</summary><div class="q-pop"><p>Rhino 7 para Mac no se instala arrastrando el archivo. Después de descargarlo, ejecuta esto en Terminal.</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="Comando copiado" aria-label="Copiar comando"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
+            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Cómo instalar en Rhino 7 para Mac">?</summary><div class="q-pop"><p>Rhino 7 para Mac no se instala arrastrando el archivo. Después de descargarlo, ejecuta esto en Terminal.</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="Comando copiado" aria-label="Copiar comando"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
           </details>
         </div>
       </div>
@@ -485,10 +468,10 @@
           </div>
         </li>
         <li>
-          <img src="../assets/use-2-3d-en.webp" width="1260" height="840" loading="lazy" alt="Ajustes 3D de Gorani con el nivel en Avanzado: casillas de bordillos, pretiles, líneas de planta, marcas viales, árboles, vías y muros de contención.">
+          <img src="../assets/use-2-3d.webp" width="2130" height="1412" loading="lazy" alt="Ajustes 3D de Gorani sobre Rhino: origen, intervalo de curvas del terreno, aplanado del sitio y límites de zonificación.">
           <div>
             <h3><b>2</b>Crear el modelo 3D</h3>
-            <p>Define el alcance, las opciones 3D y el nivel (básico o avanzado) y pulsa crear. Edificios, calles, terreno y agua entran en tu archivo de Rhino, capa por capa.</p>
+            <p>Define el alcance y las opciones 3D y pulsa crear. Edificios, calles, terreno y agua entran en tu archivo de Rhino, capa por capa.</p>
           </div>
         </li>
         <li>
@@ -785,8 +768,8 @@
             <p>No. Solo necesitas Rhino 7 o posterior, SketchUp 2022 o posterior, o Blender 4.2 o posterior, en Windows o macOS.</p>
           </details>
           <details class="faq-item">
-            <summary><h3>¿Con qué versiones de Rhino funciona?</h3></summary>
-            <p>Con Rhino 7, 8 y 9. La instalación es la misma y PackageManager descarga la versión para tu Rhino. En Rhino 7 para Windows el panel se abre en una ventana de Edge, y la exportación DWG solo está en Rhino 8 y 9.</p>
+            <summary><h3>¿Funciona en Rhino 7?</h3></summary>
+            <p>Sí. La instalación es la misma y PackageManager descarga la versión para Rhino 7. En Windows el panel se abre en una ventana de Edge y no incluye exportación DWG.</p>
           </details>
           <details class="faq-item">
             <summary><h3>¿Qué hago si el Package Manager de Rhino da un error al instalar?</h3></summary>
@@ -794,7 +777,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>¿Dónde se guardan los resultados?</h3></summary>
-            <p>El modelo 3D entra en el documento abierto. Los archivos se guardan en <code>~/Gorani/result/sitio_fecha/</code>: el archivo del modelo, <code>log.txt</code> y la carpeta <code>2D/</code>. Puedes cambiar la carpeta de resultados desde el menú Más.</p>
+            <p>El modelo 3D entra en el documento abierto. Los archivos se guardan en <code>~/Gorani/result/sitio_fecha/</code>: el archivo del modelo, <code>log.txt</code> y la carpeta <code>2D/</code>.</p>
           </details>
           <details class="faq-item">
             <summary><h3>Algo salió mal. ¿Qué hago?</h3></summary>

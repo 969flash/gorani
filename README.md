@@ -2,7 +2,7 @@
 
 **Site 3D modeling and analysis.** 사이트 3D 모델링 및 분석.
 
-Pick a site and get 3D terrain and 2D analysis drawings. A free plugin for Rhino 7, 8 and 9, SketchUp and Blender, on Windows and macOS.
+Pick a site and get 3D terrain and 2D analysis drawings. A free plugin for Rhino 7 and 8, SketchUp and Blender, on Windows and macOS.
 
 대상지를 고르면 3D 지형과 2D 분석 자료를 생성합니다. 라이노, 스케치업, 블렌더에서 작동하는 무료 플러그인입니다.
 
@@ -11,7 +11,7 @@ Pick a site and get 3D terrain and 2D analysis drawings. A free plugin for Rhino
 
 ## Install
 
-- Rhino 7, 8 and 9: `PackageManager`, search `Gorani`, install, restart Rhino, run `Gorani`.
+- Rhino 7 and 8: `PackageManager`, search `Gorani`, install, restart Rhino, run `Gorani`.
 - SketchUp 2022+: download [bsh_gorani-0.4.0.rbz](https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/bsh_gorani-0.4.0.rbz), then Extensions > Extension Manager > Install Extension (Extension Warehouse listing pending approval).
 - Blender 4.2+: Edit > Preferences > Get Extensions, search `Gorani`, install ([listing](https://extensions.blender.org/add-ons/gorani/)).
 - AutoCAD (2D drawing, Autodesk App Store listing pending approval): Windows — download [Gorani-autocad-win-0.3.6.zip](https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-autocad-win-0.3.6.zip), unblock and extract it, move `Gorani.bundle` to `C:\Program Files\Autodesk\ApplicationPlugins`. macOS — download [Gorani-autocad-mac-0.3.6.zip](https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-autocad-mac-0.3.6.zip), move `Gorani.bundle` to `~/Library/Application Support/Autodesk/ApplicationAddins` and run `xattr -dr com.apple.quarantine` on it once. Then restart AutoCAD and run `GORANI`.
@@ -29,7 +29,7 @@ Coverage status on the website was last checked on 2026-10-23. Dataset-specific 
 
 ## This repository
 
-This repository holds the website (GitHub Pages, plain HTML/CSS/JS, no build step) and is where issues and release notes live. Report problems in [Issues](https://github.com/969flash/gorani/issues) with `log.txt` from the result folder (`~/Gorani/result/<site>_<date>/` by default) attached.
+This repository holds the website (GitHub Pages, plain HTML/CSS/JS, no build step) and is where issues and release notes live. Report problems in [Issues](https://github.com/969flash/gorani/issues) with `log.txt` from the result folder (`~/Gorani/result/<site>_<date>/`) attached.
 
 ### Demo video structured data
 

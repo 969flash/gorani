@@ -88,7 +88,7 @@ h1, h2, h3, p, ol, ul, figure { margin: 0; }
 .account-link.signed-in svg { display: none; }
 .account-link.cta .account-label, .account-link.signed-in .account-label { display: inline; }
 .account-link[hidden] { display: none; }
-@media (max-width: 359px) { .account-link.cta svg { display: none; } }   /* 320px 화면: 글자만 — 메뉴 버튼이 밀려나지 않게 */
+@media (max-width: 359px) { .account-link.cta svg { display: none; } .account-link.cta { padding: 0 10px; } .top-tools { gap: 6px; } }   /* 320px 화면: 글자만, 간격도 조금 좁게 — 가장 긴 'Acceder'에서도 메뉴 버튼이 밀려나지 않게 */
 .language-switch { position: relative; }
 .icon-btn, .language-switch summary, .menu-switch summary { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--hair); border-radius: 8px; color: var(--ink-2); cursor: pointer; list-style: none; font-size: 20px; line-height: 1; }
 .language-switch summary::-webkit-details-marker, .menu-switch summary::-webkit-details-marker { display: none; }

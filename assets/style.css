@@ -539,7 +539,8 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   .device { padding: 4px; border-radius: 12px; }
   .screen { border-radius: 9px; }
   .screen-bar { inset: 6px; }
-  .cap { font-size: 11px; line-height: 1.5; bottom: 5%; }
+  .cap { font-size: 11px; line-height: 1.5; bottom: 5%; left: 42px; right: 42px; }   /* 오른쪽 아래 일시정지 버튼(32px)을 비켜, 양쪽 같게 */
+  .cap span { white-space: normal; text-wrap: balance; }   /* 좁은 화면은 두 줄로 — 한 줄이면 화면·버튼 밖으로 나간다 */
   .chapters { overflow-x: auto; grid-template-columns: repeat(5, minmax(120px, 1fr)); }
   .chapters button { font-size: 12px; line-height: 18px; }
   .chapters b { display: inline; }
@@ -562,7 +563,7 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   .os-switch { width: auto; display: inline-flex; margin-left: 0; align-self: flex-start; }
   .os-switch button { padding: 2px 0; font-size: 14px; }
   .install-card { padding: 4px 20px; }
-  .install-help { margin: 0 -20px; padding: 0 20px; }
+  .install-card .install-help { margin: 0 -20px; padding: 0 20px; }   /* 카드 안쪽 여백(20px)만큼 — 아래 공통 규칙(-32px)보다 세게 */
   .install-help summary { flex-wrap: wrap; gap: 4px 16px; }
   .install-help summary::after { order: 1; }
   .install-help summary span { order: 2; flex-basis: 100%; }

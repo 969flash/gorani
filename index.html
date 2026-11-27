@@ -40,11 +40,11 @@
     {
       "@type": "SoftwareApplication",
       "name": "Gorani",
-      "description": "대상지를 고르면 주변 건물, 도로, 지형, 하천을 3D 모델로 만들고 베이스맵과 현황도, 분석도를 일러스트레이터 파일로 저장하는 무료 플러그인. Rhino 7·8, SketchUp, Blender에서 작동.",
+      "description": "대상지를 고르면 주변 건물, 도로, 지형, 하천을 3D 모델로 만들고 베이스맵과 현황도, 분석도를 일러스트레이터 파일로 저장하는 무료 플러그인. Rhino 7·8·9, SketchUp, Blender에서 작동.",
       "applicationCategory": "DesignApplication",
-      "applicationSubCategory": "Rhino 7/8, SketchUp, Blender plugin",
+      "applicationSubCategory": "Rhino 7/8/9, SketchUp, Blender plugin",
       "operatingSystem": "Windows, macOS",
-      "softwareRequirements": "Rhinoceros 7 이상, SketchUp 2022 이상, Blender 4.2 이상",
+      "softwareRequirements": "Rhinoceros 7·8·9, SketchUp 2022 이상, Blender 4.2 이상",
       "softwareVersion": "0.4.0",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
@@ -54,6 +54,7 @@
       "author": { "@type": "Person", "name": "969flash", "url": "https://github.com/969flash" },
       "featureList": [
         "주변 건물(층수로 높이), 도로, 지형, 하천, 녹지, 철도를 3D 모델로 생성",
+        "고급 모델: 옥상 파라펫, 층 구분선, 노면 표시, 가로수, 철도, 옹벽(구글 계정으로 로그인하면 무료)",
         "레이어가 나뉜 일러스트레이터(.ai) 베이스맵",
         "토지이용, 용도지역, 도형-배경도 등 현황도와 분석도(SVG, AI)",
         "필지와 건축물 조서(CSV)",
@@ -206,6 +207,22 @@
     </div>
   </section>
 
+  <section class="block soft" id="advanced" aria-labelledby="advanced-title">
+    <div class="wrap feature">
+      <div class="shot media-stack">
+        <img src="assets/advanced-model.webp" width="1180" height="840" loading="lazy" alt="Gorani 고급 모델로 만든 도시 블록의 아이소메트릭 뷰. 층 구분선이 있는 건물, 가로수, 철도, 녹지가 지형 위에 놓여 있다.">
+      </div>
+      <div>
+        <span class="eyebrow">고급 모델</span>
+        <h2 id="advanced-title">파라펫부터 옹벽까지 디테일하게</h2>
+        <p class="sub"><span class="ui">수준</span>에서 <span class="ui">고급</span>을 고르고 넣을 항목을 체크하세요. 구글 계정으로 로그인하면 무료이고, 로그인 없이도 3번 써 볼 수 있습니다.</p>
+        <ul class="tags" aria-label="고급 모델 항목">
+          <li>옥상 파라펫</li><li>층 구분선</li><li>노면 표시</li><li>가로수</li><li>철도</li><li>옹벽</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block support" id="support" aria-labelledby="support-title">
     <div class="wrap">
       <div class="block-head">
@@ -215,7 +232,7 @@
         </div>
       </div>
       <ul class="hosts" aria-label="지원 프로그램">
-        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7 이상</small></span></a></li>
+        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7 · 8 · 9</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="sketchup"><img src="assets/logo-sketchup.png" alt="" aria-hidden="true"><span><b>SketchUp</b><small>2022 이상</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="blender"><img src="assets/logo-blender.png" alt="" aria-hidden="true"><span><b>Blender</b><small>4.2 이상</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="autocad"><img src="assets/logo-autocad.png" alt="" aria-hidden="true"><span><b>AutoCAD</b><small>2D 도면</small></span></a></li>
@@ -267,7 +284,7 @@
           </ol>
           <details class="faq-item install-help" id="install-help">
             <summary><h3>설치 오류가 나나요?</h3><span>학교·회사 PC는 방화벽이 Rhino의 인터넷 연결을 막을 수 있습니다. 파일을 받아 Rhino 창에 끌어다 놓으면 설치됩니다.</span></summary>
-            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Rhino 7 Mac 설치 방법">?</summary><div class="q-pop"><p>Rhino 7 Mac은 끌어다 놓기로 설치되지 않습니다. 파일을 받은 뒤 터미널에 입력합니다.</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="명령 복사됨" aria-label="명령 복사"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
+            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 · 9 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Rhino 7 Mac 설치 방법">?</summary><div class="q-pop"><p>Rhino 7 Mac은 끌어다 놓기로 설치되지 않습니다. 파일을 받은 뒤 터미널에 입력합니다.</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="명령 복사됨" aria-label="명령 복사"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
           </details>
         </div>
       </div>
@@ -472,7 +489,7 @@
           <img src="assets/use-2-3d.webp" width="2130" height="1412" loading="lazy" alt="Rhino 위에 열린 Gorani 패널의 3D 설정 화면. 원점, 지형 계단 간격, 대상지 평탄화와 용도지역 경계선 옵션이 보인다.">
           <div>
             <h3><b>2</b>3D 모델 만들기</h3>
-            <p>범위와 3D 옵션을 정하고 만들기를 누르면, 건물과 도로, 지형, 하천이 열려 있는 Rhino 문서에 레이어별로 들어옵니다.</p>
+            <p>범위와 3D 옵션, 수준(기본 또는 고급)을 정하고 만들기를 누르면, 건물과 도로, 지형, 하천이 열려 있는 Rhino 문서에 레이어별로 들어옵니다.</p>
           </div>
         </li>
         <li>
@@ -769,8 +786,8 @@
             <p>아니요. Rhino 7 이상, SketchUp 2022 이상, Blender 4.2 이상 중 하나만 있으면 됩니다. Windows와 macOS에서 작동합니다.</p>
           </details>
           <details class="faq-item">
-            <summary><h3>Rhino 7에서도 되나요?</h3></summary>
-            <p>네. 설치 방법은 같고, PackageManager가 Rhino 7용 판을 골라 받습니다. Windows에서는 패널이 Edge 창으로 열리고, DWG 저장은 없습니다.</p>
+            <summary><h3>어떤 Rhino 버전에서 되나요?</h3></summary>
+            <p>Rhino 7, 8, 9에서 됩니다. 설치 방법은 같고, PackageManager가 쓰는 Rhino에 맞는 판을 골라 받습니다. Windows의 Rhino 7에서는 패널이 Edge 창으로 열리고, DWG 저장은 Rhino 8과 9에서만 됩니다.</p>
           </details>
           <details class="faq-item">
             <summary><h3>Rhino 패키지 매니저에서 설치 오류가 나면 어떻게 하나요?</h3></summary>
@@ -778,7 +795,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>결과물은 어디에 저장되나요?</h3></summary>
-            <p>3D 모델은 열려 있는 문서에 들어가고, 파일은 <code>~/Gorani/result/대상지_날짜/</code>에 모델 파일, <code>log.txt</code>, <code>2D/</code> 폴더로 저장됩니다.</p>
+            <p>3D 모델은 열려 있는 문서에 들어가고, 파일은 <code>~/Gorani/result/대상지_날짜/</code>에 모델 파일, <code>log.txt</code>, <code>2D/</code> 폴더로 저장됩니다. 결과 폴더 위치는 더보기 메뉴에서 바꿀 수 있습니다.</p>
           </details>
           <details class="faq-item">
             <summary><h3>문제가 생기면 어떻게 하나요?</h3></summary>

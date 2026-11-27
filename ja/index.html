@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
 <link rel="alternate" type="text/plain" href="https://gorani.site/llms.txt">
 <title>Gorani: 3D地形とダイアグラムを、すばやく作成（Rhino、SketchUp、Blender向け無料プラグイン）</title>
-<meta name="description" content="対象地を選ぶと、周辺の建物・道路・地形を3Dで作成し、ベースマップと分析図をIllustratorファイルとして保存します。Rhino 7・8、SketchUp、Blenderで使える無料プラグインです。">
+<meta name="description" content="対象地を選ぶと、周辺の建物・道路・地形を3Dで作成し、ベースマップと分析図をIllustratorファイルとして保存します。Rhino 7・8・9、SketchUp、Blenderで使える無料プラグインです。">
 <link rel="canonical" href="https://gorani.site/ja/">
 <link rel="alternate" hreflang="ko" href="https://gorani.site/">
 <link rel="alternate" hreflang="en" href="https://gorani.site/en/">
@@ -40,11 +40,11 @@
     {
       "@type": "SoftwareApplication",
       "name": "Gorani",
-      "description": "対象地を選ぶと、周辺の建物・道路・地形・水系を3Dモデルとして作成し、レイヤー分けしたIllustratorのベースマップと都市分析図を保存します。Rhino 7・8、SketchUp、Blender向けの無料プラグイン。",
+      "description": "対象地を選ぶと、周辺の建物・道路・地形・水系を3Dモデルとして作成し、レイヤー分けしたIllustratorのベースマップと都市分析図を保存します。Rhino 7・8・9、SketchUp、Blender向けの無料プラグイン。",
       "applicationCategory": "DesignApplication",
-      "applicationSubCategory": "Rhino 7/8, SketchUp, Blender plugin",
+      "applicationSubCategory": "Rhino 7/8/9, SketchUp, Blender plugin",
       "operatingSystem": "Windows, macOS",
-      "softwareRequirements": "Rhinoceros 7以降、SketchUp 2022以降、Blender 4.2以降",
+      "softwareRequirements": "Rhinoceros 7・8・9、SketchUp 2022以降、Blender 4.2以降",
       "softwareVersion": "0.4.0",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -54,6 +54,7 @@
       "author": { "@type": "Person", "name": "969flash", "url": "https://github.com/969flash" },
       "featureList": [
         "周辺の建物（階数から高さ）、道路、地形、水系、緑地、鉄道の3Dモデル",
+        "高度モデル: パラペット、階の線、路面標示、街路樹、線路、擁壁（Googleアカウントでログインすると無料）",
         "レイヤー分けしたIllustrator（.ai）ベースマップ",
         "土地利用、用途地域、図と地などの分析図（SVG、AI）",
         "区画と建物の調書（CSV）",
@@ -206,6 +207,22 @@
     </div>
   </section>
 
+  <section class="block soft" id="advanced" aria-labelledby="advanced-title">
+    <div class="wrap feature">
+      <div class="shot media-stack">
+        <img src="../assets/advanced-model.webp" width="1180" height="840" loading="lazy" alt="Goraniの高度モデルで作った街区のアイソメトリック図。階の線が入った建物、街路樹、線路、緑地が地形の上にある。">
+      </div>
+      <div>
+        <span class="eyebrow">高度モデル</span>
+        <h2 id="advanced-title">パラペットから擁壁まで細かく</h2>
+        <p class="sub"><span class="ui">レベル</span>で<span class="ui">高度</span>を選び、入れる項目にチェックします。Googleアカウントでログインすると無料で使え、ログインしなくても3回試せます。</p>
+        <ul class="tags" aria-label="高度モデルの項目">
+          <li>パラペット</li><li>階の線</li><li>路面標示</li><li>街路樹</li><li>線路</li><li>擁壁</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block support" id="support" aria-labelledby="support-title">
     <div class="wrap">
       <div class="block-head">
@@ -215,7 +232,7 @@
         </div>
       </div>
       <ul class="hosts" aria-label="対応ソフト">
-        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="../assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7以降</small></span></a></li>
+        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="../assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7 · 8 · 9</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="sketchup"><img src="../assets/logo-sketchup.png" alt="" aria-hidden="true"><span><b>SketchUp</b><small>2022以降</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="blender"><img src="../assets/logo-blender.png" alt="" aria-hidden="true"><span><b>Blender</b><small>4.2以降</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="autocad"><img src="../assets/logo-autocad.png" alt="" aria-hidden="true"><span><b>AutoCAD</b><small>2D図面</small></span></a></li>
@@ -267,7 +284,7 @@
           </ol>
           <details class="faq-item install-help" id="install-help">
             <summary><h3>インストールエラー？</h3><span>学校や会社のファイアウォールがRhinoを遮断することがあります。ファイルをRhinoのウィンドウにドラッグしてください。</span></summary>
-            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Mac版Rhino 7のインストール方法">?</summary><div class="q-pop"><p>Mac版Rhino 7はドラッグではインストールできません。ダウンロード後、ターミナルで実行します。</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="コマンドをコピーしました" aria-label="コマンドをコピー"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
+            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 · 9 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Mac版Rhino 7のインストール方法">?</summary><div class="q-pop"><p>Mac版Rhino 7はドラッグではインストールできません。ダウンロード後、ターミナルで実行します。</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="コマンドをコピーしました" aria-label="コマンドをコピー"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
           </details>
         </div>
       </div>
@@ -469,10 +486,10 @@
           </div>
         </li>
         <li>
-          <img src="../assets/use-2-3d.webp" width="2130" height="1412" loading="lazy" alt="Rhinoの上に開いたGoraniパネルの3D設定画面。原点、地形の段差間隔、対象地の平坦化、用途地域の境界線オプションが見える。">
+          <img src="../assets/use-2-3d-en.webp" width="1260" height="840" loading="lazy" alt="Goraniの3D設定。レベルで高度を選び、縁石、パラペット、階の線、路面標示、街路樹、線路、擁壁のチェックボックスが見える。">
           <div>
             <h3><b>2</b>3Dモデルを作る</h3>
-            <p>範囲と3Dオプションを決めて作成を押すと、建物、道路、地形、水系が開いているRhinoファイルにレイヤー別に入ります。</p>
+            <p>範囲と3Dオプション、レベル（基本または高度）を決めて作成を押すと、建物、道路、地形、水系が開いているRhinoファイルにレイヤー別に入ります。</p>
           </div>
         </li>
         <li>
@@ -769,8 +786,8 @@
             <p>いいえ。Rhino 7以降、SketchUp 2022以降、Blender 4.2以降のいずれかがあれば使えます。WindowsとmacOSで動作します。</p>
           </details>
           <details class="faq-item">
-            <summary><h3>Rhino 7 でも動きますか？</h3></summary>
-            <p>はい。インストール方法は同じで、PackageManager が Rhino 7 向けを自動で選びます。Windows ではパネルが Edge ウィンドウで開き、DWG 保存はできません。</p>
+            <summary><h3>どのバージョンの Rhino で動きますか？</h3></summary>
+            <p>Rhino 7・8・9 で動きます。インストール方法は同じで、PackageManager がお使いの Rhino 向けを自動で選びます。Windows の Rhino 7 ではパネルが Edge ウィンドウで開き、DWG 保存は Rhino 8・9 でのみできます。</p>
           </details>
           <details class="faq-item">
             <summary><h3>Rhinoのパッケージマネージャーでインストールエラーが出た場合は？</h3></summary>
@@ -778,7 +795,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>結果はどこに保存されますか？</h3></summary>
-            <p>3Dモデルは開いているドキュメントに入り、ファイルは<code>~/Gorani/result/対象地_日付/</code>にモデルファイル、<code>log.txt</code>、<code>2D/</code>フォルダとして保存されます。</p>
+            <p>3Dモデルは開いているドキュメントに入り、ファイルは<code>~/Gorani/result/対象地_日付/</code>にモデルファイル、<code>log.txt</code>、<code>2D/</code>フォルダとして保存されます。結果フォルダの場所はその他メニューで変更できます。</p>
           </details>
           <details class="faq-item">
             <summary><h3>問題が起きたらどうすればいいですか？</h3></summary>

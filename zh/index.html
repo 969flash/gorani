@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
 <link rel="alternate" type="text/plain" href="https://gorani.site/llms.txt">
 <title>Gorani: 简单快速的3D地形生成与图表制作工具（Rhino、SketchUp、Blender 免费插件）</title>
-<meta name="description" content="选择场地后，Gorani 会生成周边建筑、道路和地形的3D模型，并将底图和分析图保存为 Illustrator 文件。适用于 Rhino 7/8、SketchUp 和 Blender 的免费插件。">
+<meta name="description" content="选择场地后，Gorani 会生成周边建筑、道路和地形的3D模型，并将底图和分析图保存为 Illustrator 文件。适用于 Rhino 7/8/9、SketchUp 和 Blender 的免费插件。">
 <link rel="canonical" href="https://gorani.site/zh/">
 <link rel="alternate" hreflang="ko" href="https://gorani.site/">
 <link rel="alternate" hreflang="en" href="https://gorani.site/en/">
@@ -40,11 +40,11 @@
     {
       "@type": "SoftwareApplication",
       "name": "Gorani",
-      "description": "选择场地后，Gorani 会将周边建筑、道路、地形和水系生成为3D模型，并保存分图层的 Illustrator 底图和城市分析图。适用于 Rhino 7/8、SketchUp 和 Blender 的免费插件。",
+      "description": "选择场地后，Gorani 会将周边建筑、道路、地形和水系生成为3D模型，并保存分图层的 Illustrator 底图和城市分析图。适用于 Rhino 7/8/9、SketchUp 和 Blender 的免费插件。",
       "applicationCategory": "DesignApplication",
-      "applicationSubCategory": "Rhino 7/8, SketchUp, Blender plugin",
+      "applicationSubCategory": "Rhino 7/8/9, SketchUp, Blender plugin",
       "operatingSystem": "Windows, macOS",
-      "softwareRequirements": "Rhinoceros 7 及以上、SketchUp 2022 及以上、Blender 4.2 及以上",
+      "softwareRequirements": "Rhinoceros 7/8/9、SketchUp 2022 及以上、Blender 4.2 及以上",
       "softwareVersion": "0.4.0",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -54,6 +54,7 @@
       "author": { "@type": "Person", "name": "969flash", "url": "https://github.com/969flash" },
       "featureList": [
         "周边建筑（按层数确定高度）、道路、地形、水系、绿地和铁路的3D模型",
+        "高级模型：女儿墙、楼层线、路面标线、行道树、铁路和挡土墙（使用 Google 账户登录即可免费使用）",
         "分图层的 Illustrator（.ai）底图",
         "土地利用、用地分区、图底关系等分析图（SVG、AI）",
         "地块与建筑统计表（CSV）",
@@ -206,6 +207,22 @@
     </div>
   </section>
 
+  <section class="block soft" id="advanced" aria-labelledby="advanced-title">
+    <div class="wrap feature">
+      <div class="shot media-stack">
+        <img src="../assets/advanced-model.webp" width="1180" height="840" loading="lazy" alt="用 Gorani 高级模型生成的街区轴测图，可见带楼层线的建筑、行道树、铁路和绿地位于地形之上。">
+      </div>
+      <div>
+        <span class="eyebrow">高级模型</span>
+        <h2 id="advanced-title">从女儿墙到挡土墙，细致生成</h2>
+        <p class="sub">在 <span class="ui">级别</span> 中选择 <span class="ui">高级</span>，勾选需要的项目。使用 Google 账户登录即可免费使用，无需登录也可试用 3 次。</p>
+        <ul class="tags" aria-label="高级模型项目">
+          <li>女儿墙</li><li>楼层线</li><li>路面标线</li><li>行道树</li><li>铁路</li><li>挡土墙</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block support" id="support" aria-labelledby="support-title">
     <div class="wrap">
       <div class="block-head">
@@ -215,7 +232,7 @@
         </div>
       </div>
       <ul class="hosts" aria-label="支持的软件">
-        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="../assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7 及以上</small></span></a></li>
+        <li><a class="host-link" href="#install" data-install-tab="rhino"><img src="../assets/logo-rhino.png" alt="" aria-hidden="true"><span><b>Rhino</b><small>7 · 8 · 9</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="sketchup"><img src="../assets/logo-sketchup.png" alt="" aria-hidden="true"><span><b>SketchUp</b><small>2022 及以上</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="blender"><img src="../assets/logo-blender.png" alt="" aria-hidden="true"><span><b>Blender</b><small>4.2 及以上</small></span></a></li>
         <li><a class="host-link" href="#install" data-install-tab="autocad"><img src="../assets/logo-autocad.png" alt="" aria-hidden="true"><span><b>AutoCAD</b><small>二维图纸</small></span></a></li>
@@ -267,7 +284,7 @@
           </ol>
           <details class="faq-item install-help" id="install-help">
             <summary><h3>安装出错？</h3><span>学校或公司的电脑可能会用防火墙阻止 Rhino 联网。下载文件并拖到 Rhino 窗口中即可安装。</span></summary>
-            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Mac 版 Rhino 7 安装方法">?</summary><div class="q-pop"><p>Mac 版 Rhino 7 无法通过拖放安装。下载后在终端中运行：</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="已复制 命令" aria-label="复制 命令"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
+            <ul class="install-links"><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh8_0-any.yak" data-release="rhino8">Rhino 8 · 9 .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-win.yak" data-release="rhino7-win">Rhino 7 Windows .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a></li><li><a href="https://github.com/969flash/gorani-plugin/releases/download/v0.4.0/Gorani-0.4.0-rh7_0-mac.yak" data-release="rhino7-mac">Rhino 7 Mac .yak<svg class="i-dl" width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg></a><details class="q"><summary aria-label="Mac 版 Rhino 7 安装方法">?</summary><div class="q-pop"><p>Mac 版 Rhino 7 无法通过拖放安装。下载后在终端中运行：</p><span class="cmd path"><code>"/Applications/Rhino 7.app/Contents/Resources/bin/yak" install ~/Downloads/Gorani-*-rh7_0-mac.yak</code><button type="button" class="copy" data-copy="&quot;/Applications/Rhino 7.app/Contents/Resources/bin/yak&quot; install ~/Downloads/Gorani-*-rh7_0-mac.yak" data-done="已复制 命令" aria-label="复制 命令"><svg class="i-copy"><use href="#i-copy"/></svg><svg class="i-done"><use href="#i-check"/></svg></button></span></div></details></li></ul>
           </details>
         </div>
       </div>
@@ -469,10 +486,10 @@
           </div>
         </li>
         <li>
-          <img src="../assets/use-2-3d.webp" width="2130" height="1412" loading="lazy" alt="Rhino 上打开的 Gorani 面板3D设置界面，可见原点、地形台阶间距、场地平整和用地分区边界选项。">
+          <img src="../assets/use-2-3d-en.webp" width="1260" height="840" loading="lazy" alt="Gorani 3D设置界面，级别选为高级，可见路缘石、女儿墙、楼层线、路面标线、行道树、铁路和挡土墙复选框。">
           <div>
             <h3><b>2</b>生成3D模型</h3>
-            <p>设置范围和3D选项后点击生成，建筑、道路、地形和水系会按图层放入当前打开的 Rhino 文件。</p>
+            <p>设置范围、3D选项和级别（基础或高级）后点击生成，建筑、道路、地形和水系会按图层放入当前打开的 Rhino 文件。</p>
           </div>
         </li>
         <li>
@@ -769,8 +786,8 @@
             <p>不需要。只要有 Rhino 7 及以上、SketchUp 2022 及以上或 Blender 4.2 及以上中的一个即可，支持 Windows 和 macOS。</p>
           </details>
           <details class="faq-item">
-            <summary><h3>Rhino 7 能用吗？</h3></summary>
-            <p>可以。安装方法相同，PackageManager 会自动选择 Rhino 7 版本。在 Windows 上，面板会在 Edge 窗口中打开，并且不支持保存 DWG。</p>
+            <summary><h3>支持哪些 Rhino 版本？</h3></summary>
+            <p>支持 Rhino 7、8 和 9。安装方法相同，PackageManager 会自动选择适合当前 Rhino 的版本。在 Windows 版 Rhino 7 中，面板会在 Edge 窗口中打开；DWG 保存仅支持 Rhino 8 和 9。</p>
           </details>
           <details class="faq-item">
             <summary><h3>用 Rhino 的 Package Manager 安装出错怎么办？</h3></summary>
@@ -778,7 +795,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>结果保存在哪里？</h3></summary>
-            <p>3D模型会放入当前打开的文件，文件保存在 <code>~/Gorani/result/场地_日期/</code>，包括模型文件、<code>log.txt</code> 和 <code>2D/</code> 文件夹。</p>
+            <p>3D模型会放入当前打开的文件，文件保存在 <code>~/Gorani/result/场地_日期/</code>，包括模型文件、<code>log.txt</code> 和 <code>2D/</code> 文件夹。可以在“更多”菜单中更改结果文件夹位置。</p>
           </details>
           <details class="faq-item">
             <summary><h3>出现问题怎么办？</h3></summary>

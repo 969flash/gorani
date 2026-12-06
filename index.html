@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=202611280900">
+<link rel="stylesheet" href="assets/style.css?v=202612070033">
 <link rel="preload" href="assets/demo-poster.webp" as="image">
 <script type="application/ld+json">
 {
@@ -809,6 +809,18 @@
                   <option value="other">기타</option>
               </select>
             </div>
+            <div class="field wide" role="group" aria-labelledby="c-tools">
+              <span class="field-label" id="c-tools">사용하는 3D 툴 <small>선택</small></span>
+              <div class="tool-pick">
+                <label><input type="checkbox" name="tools" value="rhino">Rhino</label>
+                <label><input type="checkbox" name="tools" value="sketchup">SketchUp</label>
+                <label><input type="checkbox" name="tools" value="blender">Blender</label>
+                <label><input type="checkbox" name="tools" value="archicad">Archicad</label>
+                <label><input type="checkbox" name="tools" value="autocad">AutoCAD</label>
+                <label><input type="checkbox" name="tools" value="other">기타</label>
+              </div>
+              <input id="c-tool-other" name="toolOther" type="text" maxlength="60" placeholder="툴 이름" aria-label="기타 3D 툴 이름" hidden>
+            </div>
             <div class="field wide">
               <label for="c-message">내용</label>
               <textarea id="c-message" name="message" rows="6" maxlength="4000" placeholder="오류라면 무엇을 하다가 어떤 메시지가 떴는지 적어 주세요." required></textarea>
@@ -889,6 +901,6 @@
 </footer>
 <p id="live" class="skip" aria-live="polite"></p>
 <script src="assets/account.js?v=202611191800" defer></script>
-<script src="assets/site.js?v=202611272215" defer></script>
+<script src="assets/site.js?v=202612070033" defer></script>
 </body>
 </html>

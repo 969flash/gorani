@@ -561,6 +561,14 @@
       contact.classList.add("sent");
       note(contact.getAttribute("data-sent").replace("{email}", email));
     };
+    // 사용하는 3D 툴(여러 개, 비워도 된다) — 기타를 고르면 이름 칸을 연다
+    var tools = [].slice.call(contact.querySelectorAll('input[name="tools"]'));
+    var otherTool = contact.querySelector('input[name="tools"][value="other"]');
+    var otherName = contact.elements.toolOther;
+    if (otherTool) otherTool.addEventListener("change", function () {
+      otherName.hidden = !otherTool.checked;
+      if (otherTool.checked) otherName.focus();
+    });
     contact.addEventListener("submit", function (e) {
       e.preventDefault();
       contact.classList.add("checked");
@@ -572,12 +580,14 @@
       sendBtn.disabled = true;
       note(contact.getAttribute("data-sending"));
       var topic = f.topic.value;
+      var picked = tools.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
       fetch(CONTACT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           app: "gorani-web", lang: pageLang, page: location.href, topic: topic,
-          name: f.name.value.trim(), email: email, message: f.message.value.trim(), elapsed: Date.now() - shownAt
+          name: f.name.value.trim(), email: email, message: f.message.value.trim(),
+          tools: picked, toolOther: otherTool && otherTool.checked ? otherName.value.trim() : "", elapsed: Date.now() - shownAt
         })
       }).then(function (r) { return r.json(); }).then(function (res) {
         if (!res || !res.ok) throw new Error(res && res.error);

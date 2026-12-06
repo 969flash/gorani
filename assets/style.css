@@ -408,7 +408,8 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 28px; border-radius: 16px; background: var(--surface); border: 1px solid var(--hair); }
 .contact-form .wide { grid-column: 1 / -1; }
 .field { display: grid; gap: 6px; }
-.field label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.field > label, .field-label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.field-label small { margin-left: 4px; font-size: 13px; font-weight: 400; color: var(--ink-3); }   /* 비워도 되는 칸 */
 .field input, .field select, .field textarea {
   width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--hair); background: var(--paper);
   font: inherit; font-size: 15px; line-height: 22px; color: var(--ink); transition: border-color .6s cubic-bezier(.33,0,.45,1);
@@ -417,7 +418,18 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
 .field select { appearance: none; padding-right: 36px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23868686' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
 .field input:hover, .field select:hover, .field textarea:hover { border-color: #CECECE; transition-duration: .18s; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: -1px; border-color: var(--ink); }
-.field textarea::placeholder { color: var(--ink-3); }
+.field :is(input, textarea)::placeholder { color: var(--ink-3); }
+/* 사용하는 3D 툴: 여러 개 고르는 체크 칸 — 입력칸과 같은 테두리·모서리, 고르면 테두리가 진해진다. 기타를 고르면 이름 칸이 열린다 */
+.tool-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 8px; }
+.tool-pick label {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--hair); background: var(--paper);
+  font-size: 15px; line-height: 22px; color: var(--ink); cursor: pointer; transition: border-color .6s cubic-bezier(.33,0,.45,1);
+}
+.tool-pick label:hover { border-color: #CECECE; transition-duration: .18s; }
+.tool-pick label:has(:checked) { border-color: var(--ink); }
+.tool-pick label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -1px; }
+.tool-pick input { flex: none; width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; accent-color: var(--ink); }
+.tool-pick input:focus-visible { outline: none; }
 .contact-form.checked :is(input, select, textarea):invalid { border-color: #C2410C; }   /* 보내기를 눌러 본 뒤에만 빈칸을 표시 */
 .field.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }   /* 사람에겐 안 보이는 칸 — 채워져 오면 자동 입력 봇 */
 .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 20px; color: var(--ink-2); cursor: pointer; }
@@ -587,7 +599,7 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .run.go, .btn:hover .run { animation: none; }
-  .btn .i-arrow, .seg button, .copy, .country-close, .field input, .field select, .field textarea, .faq-item summary::after { transition: none; }
+  .btn .i-arrow, .seg button, .copy, .country-close, .field input, .field select, .field textarea, .tool-pick label, .faq-item summary::after { transition: none; }
   .faq-item[open] p { animation: none; }
   .copy.done .i-done { animation: none; }
 }

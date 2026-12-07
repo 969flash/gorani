@@ -125,7 +125,7 @@ h1, h2, h3, p, ol, ul, figure { margin: 0; }
 }
 .hero h1 { font-size: 48px; line-height: 58px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
 #hero-title, #install-title { font-weight: 700; }
-.hero h1 .nw { white-space: nowrap; }   /* 낱말 덩어리 안에서 줄이 끊기지 않게 */
+:is(.hero h1, .feature h2) .nw { white-space: nowrap; }   /* 낱말 덩어리 안에서 줄이 끊기지 않게 */
 html[lang="ja"] .hero h1 { font-size: 42px; line-height: 52px; }   /* 전각 글자라 같은 크기에서 더 커 보인다 */
 .lead { margin-top: 16px; font-size: 18px; line-height: 29px; color: var(--ink-2); text-wrap: pretty; }
 .story { margin-top: 12px; font-size: 15px; line-height: 24px; color: var(--ink-3); }

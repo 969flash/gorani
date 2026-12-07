@@ -311,24 +311,22 @@
         }
         if (!presentTools.length) presentTools = ["common"];
 
-        var isOlder = releaseIdx >= 4;
-
-        html += '<div class="gh-entry' + (isOlder ? ' gh-older' : '') + '"' +
+        html += '<div class="gh-entry"' +
           ' data-version="' + esc2(e.version) + '"' +
           ' data-tools="' + esc2(presentTools.join(" ")) + '"' +
-          ' data-month="' + esc2(monthKey) + '"' +
-          (isOlder ? ' hidden' : '') + '>';
+          ' data-month="' + esc2(monthKey) + '">';
 
         html += '<div class="gh-node" aria-hidden="true">' +
           '<div class="gh-node-line"></div>' +
           '<div class="gh-node-dot"></div>' +
           '</div>';
 
-        html += '<div class="gh-body">' +
-          '<div class="gh-head">' +
+        // 버전마다 접고 편다(FAQ와 같은 +/−). 처음에는 최신 하나만 펴 둔다
+        html += '<details class="gh-body"' + (releaseIdx === 0 ? ' open' : '') + '>' +
+          '<summary class="gh-head">' +
           '<h3 class="gh-title">Gorani ' + esc2(e.version) + '</h3>' +
           (e.date ? '<time class="gh-date" datetime="' + esc2(e.date) + '">' + esc2(e.date) + '</time>' : '') +
-          '</div>';
+          '</summary>';
 
         html += '<div class="gh-card">';
         groups.forEach(function (g) {
@@ -339,43 +337,42 @@
             g.items.map(function (txt, i) { return '<li' + (g.hosts[i] ? ' data-hosts="' + esc2(g.hosts[i].join(" ")) + '"' : "") + '>' + esc2(txt) + '</li>'; }).join("") +
             '</ul></div>';
         });
-        html += '</div></div></div>';
+        html += '</div></details></div>';
       });
 
       timelineEl.innerHTML = html;
 
-      var moreWrap = null;
-      if (list.length > 4) {
-        moreWrap = document.createElement("div");
-        moreWrap.className = "changelog-more-wrap";
-        var moreBtn = document.createElement("button");
-        moreBtn.type = "button";
-        moreBtn.className = "btn changelog-more";
-        moreBtn.textContent = timelineEl.getAttribute("data-more") || "이전 버전 더 보기";
-        moreBtn.addEventListener("click", function () {
-          timelineEl.querySelectorAll(".gh-entry.gh-older").forEach(function (el) {
-            el.hidden = false;
-            el.classList.remove("gh-older");
-          });
-          moreWrap.remove();
-          moreWrap = null;
-          updateFilterView(currentFilter);
-        });
-        moreWrap.appendChild(moreBtn);
-        timelineEl.after(moreWrap);
-      }
+      // 펴 둔 최신 하나 + 접힌 이전 셋까지 보이고, 나머지는 '이전 버전 모두 보기'로 편다(프로그램을 골라도 같은 규칙)
+      var SHOWN = 4, showAll = false, currentFilter = "all";
+      var entries = [].slice.call(timelineEl.querySelectorAll(".gh-entry"));
+      var months = [].slice.call(timelineEl.querySelectorAll(".gh-month-divider"));
+      var moreWrap = document.createElement("div");
+      moreWrap.className = "changelog-more-wrap";
+      var moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "btn changelog-more";
+      moreBtn.textContent = timelineEl.getAttribute("data-more") || "이전 버전 모두 보기";
+      moreBtn.addEventListener("click", function () {
+        showAll = true;
+        updateFilterView(currentFilter, false);
+        track("changelog_more", { tool: currentFilter });
+      });
+      moreWrap.appendChild(moreBtn);
+      timelineEl.after(moreWrap);
 
-      var currentFilter = "all";
-      function updateFilterView(filter) {
+      // resetOpen: 프로그램을 바꾸면 그 목록의 맨 위 버전만 다시 펴 둔다
+      function updateFilterView(filter, resetOpen) {
         currentFilter = filter;
-        var entries = [].slice.call(timelineEl.querySelectorAll(".gh-entry"));
-        var months = [].slice.call(timelineEl.querySelectorAll(".gh-month-divider"));
+        var rank = 0, last = null;
 
         entries.forEach(function (entry) {
-          var isOlder = entry.classList.contains("gh-older");
           var toolsAttr = (entry.getAttribute("data-tools") || "").split(" ");
-          var show = filter === "all" ? !isOlder : toolsAttr.indexOf(filter) !== -1;
-          entry.style.display = show ? "" : "none";
+          var match = filter === "all" || toolsAttr.indexOf(filter) !== -1;
+          if (match && resetOpen) entry.querySelector(".gh-body").open = rank === 0;
+          entry.hidden = !(match && (showAll || rank < SHOWN));
+          if (match) rank++;
+          entry.classList.remove("is-last");
+          if (!entry.hidden) last = entry;
           // 프로그램을 고르면 그 프로그램에 해당하는 항목만(hosts가 없는 항목은 모두에게) 남기고, 빈 분류 줄은 숨긴다
           entry.querySelectorAll(".gh-tool-row").forEach(function (row) {
             var any = false;
@@ -387,26 +384,23 @@
             row.style.display = any ? "" : "none";
           });
         });
+        if (last) last.classList.add("is-last");
 
         months.forEach(function (mEl) {
           var mKey = mEl.getAttribute("data-month");
-          var hasVisible = entries.some(function (en) {
-            return en.getAttribute("data-month") === mKey && en.style.display !== "none" && !en.hidden;
-          });
-          mEl.style.display = hasVisible ? "" : "none";
+          mEl.hidden = !entries.some(function (en) { return en.getAttribute("data-month") === mKey && !en.hidden; });
         });
 
-        if (moreWrap) {
-          moreWrap.style.display = (filter === "all") ? "" : "none";
-        }
+        moreWrap.hidden = showAll || rank <= SHOWN;
       }
+      updateFilterView("all", true);
 
       if (filterWrap) {
         var filterBtns = [].slice.call(filterWrap.querySelectorAll("button[data-filter]"));
         filterBtns.forEach(function (btn) {
           btn.addEventListener("click", function () {
             filterBtns.forEach(function (b) { b.setAttribute("aria-selected", String(b === btn)); });
-            updateFilterView(btn.getAttribute("data-filter"));
+            updateFilterView(btn.getAttribute("data-filter"), true);
             track("changelog_filter", { tool: btn.getAttribute("data-filter") });
           });
         });

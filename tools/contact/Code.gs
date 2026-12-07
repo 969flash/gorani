@@ -12,7 +12,7 @@ const APPS = {
 };
 
 // 주제 코드 → 시트에 적는 이름(관리자가 읽는 말)
-const TOPICS = { usage: '사용 방법', bug: '오류 신고', data: '지역·데이터 요청', idea: '기능 제안', other: '기타' };
+const TOPICS = { usage: '사용 방법', bug: '오류 신고', data: '지역·데이터 요청', idea: '기능 제안', review: '사용자 리뷰', other: '기타' };
 // 사용하는 3D 툴 코드 → 시트·메일에 적는 이름. 여러 개를 고를 수 있고 비워도 된다(이 칸이 없던 예전 폼도 그대로 받는다)
 const TOOLS = { rhino: 'Rhino', sketchup: 'SketchUp', blender: 'Blender', archicad: 'Archicad', autocad: 'AutoCAD', other: '기타' };
 

@@ -28,6 +28,7 @@
 | 담당 | 사람 | Hoon / Cho |
 | 메모 | 사람 | 처리 내용, 연결한 GitHub 이슈 번호 |
 | 답장한 날 | 사람 | 답장한 날짜(`Ctrl/⌘ + ;`) |
+| 3D 툴 | 자동 | 고른 3D 툴을 쉼표로: `Rhino, SketchUp, 기타`. 고르지 않았거나 이 칸이 생기기 전 문의는 빈칸. 맨 끝 칸이라 예전 탭에는 다음 문의가 올 때(또는 `setup` 실행 때) 머리가 붙는다 |
 
 ## 운영 규칙(제안)
 
@@ -50,3 +51,4 @@
 1. `Code.gs`의 `APPS`에 한 줄: `'gorani-plugin': ['Gorani 플러그인', 'GP'],`
 2. 저장 → `setup` 실행(새 탭) → 배포 관리에서 새 버전.
 3. 그 앱은 같은 URL로 `{"app": "gorani-plugin", "name", "email", "topic", "message", "lang", "page", "elapsed"}`를 `text/plain` POST로 보낸다.
+   3D 툴은 선택: `"tools": ["rhino", "sketchup", "other"]`(코드는 `Code.gs`의 `TOOLS`). 없으면 시트 칸이 빈다.

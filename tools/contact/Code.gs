@@ -12,9 +12,11 @@ const APPS = {
 };
 
 // 주제 코드 → 시트에 적는 이름(관리자가 읽는 말)
-const TOPICS = { usage: '사용 방법', bug: '오류 신고', data: '지역·데이터 요청', idea: '기능 제안', other: '기타' };
+const TOPICS = { usage: '사용 방법', bug: '오류 신고', data: '지역·데이터 요청', idea: '기능 제안', review: '사용자 리뷰', other: '기타' };
+// 사용하는 3D 툴 코드 → 시트·메일에 적는 이름. 여러 개를 고를 수 있고 비워도 된다(이 칸이 없던 예전 폼도 그대로 받는다)
+const TOOLS = { rhino: 'Rhino', sketchup: 'SketchUp', blender: 'Blender', archicad: 'Archicad', autocad: 'AutoCAD', other: '기타' };
 
-const HEADERS = ['문의 번호', '받은 시각', '앱', '주제', '이름', '이메일', '내용', '언어', '페이지', '상태', '담당', '메모', '답장한 날'];
+const HEADERS = ['문의 번호', '받은 시각', '앱', '주제', '이름', '이메일', '내용', '언어', '페이지', '상태', '담당', '메모', '답장한 날', '3D 툴'];
 const NOTIFY_DEFAULT = 'gorani.3d@gmail.com';   // 알림 받는 주소 — 스크립트 속성 NOTIFY_EMAIL이 있으면 그것(쉼표로 여러 개)
 const STATUSES = ['새 문의', '확인 중', '답장함', '완료', '스팸'];
 const LIMITS = { name: 60, email: 120, message: 4000, perEmailSeconds: 60, perHour: 60 };
@@ -28,6 +30,7 @@ function doPost(e) {
     const name = clean_(msg.name, LIMITS.name);
     const email = clean_(msg.email, LIMITS.email).toLowerCase();
     const message = clean_(msg.message, LIMITS.message);
+    const tools = toolsText_(msg.tools);
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply_({ ok: false, error: 'invalid' });
     if (Number(msg.elapsed) < 3000) return reply_({ ok: true, id: '' });   // 사람이 3초 안에 다 쓰지는 못한다 — 봇은 조용히 버린다
 
@@ -45,13 +48,13 @@ function doPost(e) {
       const now = new Date();
       id = app[1] + '-' + Utilities.formatDate(now, 'Asia/Seoul', 'yyMMdd') + '-' + String(sheet.getLastRow()).padStart(3, '0');
       sheet.appendRow([id, now, msg.app, TOPICS[msg.topic] || '기타', cell_(name), cell_(email), cell_(message),
-        cell_(clean_(msg.lang, 8)), cell_(clean_(msg.page, 300)), STATUSES[0], '', '', '']);
+        cell_(clean_(msg.lang, 8)), cell_(clean_(msg.page, 300)), STATUSES[0], '', '', '', cell_(tools)]);
     } finally {
       lock.releaseLock();
     }
     cache.put('mail:' + email, '1', LIMITS.perEmailSeconds);
     cache.put(hourKey, String(count + 1), 3600);
-    notify_(app[0], id, TOPICS[msg.topic] || '기타', name, email, message, msg.lang);
+    notify_(app[0], id, TOPICS[msg.topic] || '기타', name, email, message, msg.lang, tools);
     return reply_({ ok: true, id: id });
   } catch (err) {
     console.error(err);
@@ -73,7 +76,11 @@ function sheetFor_(title) {
   const book = SpreadsheetApp.getActiveSpreadsheet();
   if (book.getSpreadsheetTimeZone() !== 'Asia/Seoul') book.setSpreadsheetTimeZone('Asia/Seoul');   // 받은 시각을 한국 시간으로 보인다
   let sheet = book.getSheetByName(title);
-  if (sheet) return sheet;
+  if (sheet) {
+    const have = sheet.getLastColumn();   // 칸이 늘었으면(3D 툴) 예전 탭 머리줄 끝에 더한다 — 이미 받은 줄은 그 칸이 빈다
+    if (have < HEADERS.length) sheet.getRange(1, have + 1, 1, HEADERS.length - have).setValues([HEADERS.slice(have)]).setFontWeight('bold');
+    return sheet;
+  }
   sheet = book.insertSheet(title);
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   sheet.setFrozenRows(1);
@@ -88,14 +95,21 @@ function sheetFor_(title) {
   return sheet;
 }
 
-function notify_(appTitle, id, topic, name, email, message, lang) {
+function notify_(appTitle, id, topic, name, email, message, lang, tools) {
   const to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') || NOTIFY_DEFAULT;
   MailApp.sendEmail({
     to: to,
     replyTo: email,   // 메일에서 바로 [답장]하면 문의한 사람에게 간다
     subject: '[' + appTitle + '] ' + topic + ' — ' + name + ' (' + id + ')',
-    body: message + '\n\n— ' + name + ' <' + email + '> · 언어 ' + (lang || '?') + '\n시트: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
+    body: message + '\n\n— ' + name + ' <' + email + '> · 언어 ' + (lang || '?') + (tools ? '\n3D 툴: ' + tools : '') +
+      '\n시트: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
   });
+}
+
+/** 고른 3D 툴 → 'Rhino, SketchUp, 기타'. TOOLS 순서로, 모르는 코드는 버린다. 고르지 않았으면 빈칸. */
+function toolsText_(codes) {
+  if (!Array.isArray(codes)) return '';
+  return Object.keys(TOOLS).filter(function (k) { return codes.indexOf(k) >= 0; }).map(function (k) { return TOOLS[k]; }).join(', ');
 }
 
 function clean_(value, max) {

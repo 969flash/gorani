@@ -267,6 +267,7 @@ html[lang="ja"] .hero h1 { font-size: 42px; line-height: 52px; }   /* 전각 글
 #main > #usage { order: 6; }
 #main > #model { order: 2; }
 #main > #maps { order: 3; }
+#main > #advanced { order: 3; }   /* 2D 다음 */
 #main > #coverage { order: 7; }
 #main > #faq { order: 8; }
 #main > #changelog { order: 8; }   /* FAQ 다음 */

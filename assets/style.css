@@ -389,17 +389,17 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
 .faq { max-width: none; }
 .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; cursor: pointer; list-style: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after {   /* + 가 펴면 − 로 */
+.faq-item summary::after, .gh-head::after {   /* + 가 펴면 − 로 */
   content: ""; flex: none; width: 14px; height: 14px; opacity: .55;
   background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat;
   transition: transform .6s cubic-bezier(.33,0,.45,1), background-size .32s cubic-bezier(.2,.8,.2,1), opacity .6s cubic-bezier(.33,0,.45,1);
 }
-.faq-item[open] summary::after { transform: rotate(180deg); background-size: 14px 1.5px, 1.5px 0; }
-.faq-item summary:hover::after { opacity: 1; transition-duration: .18s; }
-.faq-item summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.faq-item[open] summary::after, .gh-body[open] > .gh-head::after { transform: rotate(180deg); background-size: 14px 1.5px, 1.5px 0; }
+.faq-item summary:hover::after, .gh-head:hover::after { opacity: 1; transition-duration: .18s; }
+.faq-item summary:focus-visible, .gh-head:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 .faq-item h3 { margin: 0; font-size: 17px; line-height: 26px; font-weight: 600; }
 .faq-item p { margin: 0; padding: 0 32px 20px 0; font-size: 15px; line-height: 24px; color: var(--ink-2); }
-.faq-item[open] p { animation: faq-open .32s cubic-bezier(.2,.8,.2,1); }
+.faq-item[open] p, .gh-body[open] > .gh-card { animation: faq-open .32s cubic-bezier(.2,.8,.2,1); }
 @keyframes faq-open { from { opacity: 0; transform: translateY(-4px); } }
 
 /* 문의: 왼쪽 머리, 오른쪽 폼 카드 — 보내면 구글 앱스 스크립트(tools/contact)가 시트에 적고 메일로 알린다 */
@@ -600,8 +600,8 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .run.go, .btn:hover .run { animation: none; }
-  .btn .i-arrow, .seg button, .copy, .country-close, .field input, .field select, .field textarea, .tool-pick label, .faq-item summary::after { transition: none; }
-  .faq-item[open] p { animation: none; }
+  .btn .i-arrow, .seg button, .copy, .country-close, .field input, .field select, .field textarea, .tool-pick label, .faq-item summary::after, .gh-head::after { transition: none; }
+  .faq-item[open] p, .gh-body[open] > .gh-card { animation: none; }
   .copy.done .i-done { animation: none; }
 }
 
@@ -645,6 +645,9 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
 .gh-month-divider:first-child {
   margin-top: 0;
 }
+.gh-month-divider[hidden] {
+  display: none;
+}
 .gh-month-line {
   flex: 1;
   height: 1px;
@@ -682,8 +685,11 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   background: var(--hair);
   z-index: 0;
 }
-.gh-entry:last-child .gh-node-line {
+.gh-entry.is-last .gh-node-line {
   bottom: 0;
+}
+.gh-entry.is-last:has(> .gh-body:not([open])) .gh-node-line {
+  display: none;
 }
 .gh-node-dot {
   position: relative;
@@ -703,13 +709,20 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   min-width: 0;
 }
 
-/* 동그라미 옆 버전명과 날짜 */
+/* 동그라미 옆 버전명과 날짜 — 누르면 그 버전 내용을 접고 편다 */
 .gh-head {
   display: flex;
   align-items: baseline;
   gap: 10px;
   margin-bottom: 12px;
+  cursor: pointer;
+  list-style: none;
 }
+.gh-head::-webkit-details-marker { display: none; }
+.gh-head::after { margin-left: auto; align-self: center; }
+/* 접힌 버전은 버전명·날짜 한 줄 */
+.gh-body:not([open]) > .gh-head { margin-bottom: 0; }
+.gh-entry:has(> .gh-body:not([open])) { margin-bottom: 16px; }
 .gh-title {
   margin: 0;
   font-size: 16px;
@@ -770,6 +783,9 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   display: flex;
   justify-content: center;
   margin-top: 24px;
+}
+.changelog-more-wrap[hidden] {
+  display: none;
 }
 
 @media (max-width: 640px) {

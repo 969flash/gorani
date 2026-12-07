@@ -19,7 +19,7 @@ const TOOLS = { rhino: 'Rhino', sketchup: 'SketchUp', blender: 'Blender', archic
 const HEADERS = ['문의 번호', '받은 시각', '앱', '주제', '이름', '이메일', '내용', '언어', '페이지', '상태', '담당', '메모', '답장한 날', '3D 툴'];
 const NOTIFY_DEFAULT = 'gorani.3d@gmail.com';   // 알림 받는 주소 — 스크립트 속성 NOTIFY_EMAIL이 있으면 그것(쉼표로 여러 개)
 const STATUSES = ['새 문의', '확인 중', '답장함', '완료', '스팸'];
-const LIMITS = { name: 60, email: 120, message: 4000, toolOther: 60, perEmailSeconds: 60, perHour: 60 };
+const LIMITS = { name: 60, email: 120, message: 4000, perEmailSeconds: 60, perHour: 60 };
 
 /** 웹 폼이 보낸 문의 하나. 본문은 JSON 문자열(text/plain). 결과는 {ok, id} 또는 {ok:false, error}. */
 function doPost(e) {
@@ -30,7 +30,7 @@ function doPost(e) {
     const name = clean_(msg.name, LIMITS.name);
     const email = clean_(msg.email, LIMITS.email).toLowerCase();
     const message = clean_(msg.message, LIMITS.message);
-    const tools = toolsText_(msg.tools, msg.toolOther);
+    const tools = toolsText_(msg.tools);
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply_({ ok: false, error: 'invalid' });
     if (Number(msg.elapsed) < 3000) return reply_({ ok: true, id: '' });   // 사람이 3초 안에 다 쓰지는 못한다 — 봇은 조용히 버린다
 
@@ -106,13 +106,10 @@ function notify_(appTitle, id, topic, name, email, message, lang, tools) {
   });
 }
 
-/** 고른 3D 툴 → 'Rhino, SketchUp, 기타(Revit)'. TOOLS 순서로, 모르는 코드는 버린다. 고르지 않았으면 빈칸. */
-function toolsText_(codes, other) {
+/** 고른 3D 툴 → 'Rhino, SketchUp, 기타'. TOOLS 순서로, 모르는 코드는 버린다. 고르지 않았으면 빈칸. */
+function toolsText_(codes) {
   if (!Array.isArray(codes)) return '';
-  return Object.keys(TOOLS).filter(function (k) { return codes.indexOf(k) >= 0; }).map(function (k) {
-    const name = k === 'other' ? clean_(other, LIMITS.toolOther) : '';
-    return name ? TOOLS[k] + '(' + name + ')' : TOOLS[k];
-  }).join(', ');
+  return Object.keys(TOOLS).filter(function (k) { return codes.indexOf(k) >= 0; }).map(function (k) { return TOOLS[k]; }).join(', ');
 }
 
 function clean_(value, max) {

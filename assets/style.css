@@ -126,7 +126,7 @@ h1, h2, h3, p, ol, ul, figure { margin: 0; }
 .hero h1 { font-size: 48px; line-height: 58px; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
 #hero-title, #install-title { font-weight: 700; }
 :is(.hero h1, .feature h2) .nw { white-space: nowrap; }   /* 낱말 덩어리 안에서 줄이 끊기지 않게 */
-html[lang="ja"] .hero h1 { font-size: 42px; line-height: 52px; }   /* 전각 글자라 같은 크기에서 더 커 보인다 */
+html[lang="ja"] :is(.hero h1, .block:not(.final) h2) { font-size: 42px; line-height: 52px; }   /* 전각 글자라 같은 크기에서 더 커 보인다 */
 .lead { margin-top: 16px; font-size: 18px; line-height: 29px; color: var(--ink-2); text-wrap: pretty; }
 .story { margin-top: 12px; font-size: 15px; line-height: 24px; color: var(--ink-3); }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
@@ -277,13 +277,13 @@ html[lang="ja"] .hero h1 { font-size: 42px; line-height: 52px; }   /* 전각 글
 .final::before { left: 0; right: 0; }
 .final::after { content: ""; position: absolute; right: max(16px, calc((100% - 1200px) / 2)); bottom: 0; left: max(16px, calc((100% - 1200px) / 2)); height: 1px; background: var(--hair); }
 .block.soft { background: var(--soft); }
-.block h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1.08; font-weight: 700; letter-spacing: -.045em; }
-.feature h2 { text-wrap: balance; }   /* 두 줄일 때 줄 길이를 고르게 */
+.block:not(.final) h2 { font-size: 48px; line-height: 58px; font-weight: 700; letter-spacing: -.035em; }   /* 섹션 제목·설명은 히어로 제목·설명과 같은 값(좁은 화면·일본어도 함께). 마지막 고라니 칸 제목은 따로 */
+.block:not(.final) h2 { text-wrap: balance; }   /* 두 줄일 때 줄 길이를 고르게 */
 /* 글 간격 규칙(4의 배수): 라벨→제목 16, 섹션 제목→부제 20, 부제→태그·목록 32, 섹션 머리→카드 48, 카드 제목→본문 8, 카드 본문→목록 16 */
 .block-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 48px; }
 .block-head > .hosts { margin-top: 0; }
 .eyebrow { display: block; margin-bottom: 16px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink-3); letter-spacing: .02em; }
-.sub { margin-top: 20px; max-width: 560px; font-size: 17px; line-height: 28px; color: var(--ink-2); }
+.sub { margin-top: 20px; max-width: 560px; font-size: 18px; line-height: 29px; color: var(--ink-2); text-wrap: pretty; }
 
 /* 기능: 패널 화면 + 설명(좌우), 2D는 좌우를 바꾼다 */
 .feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
@@ -531,7 +531,7 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   .wiki-body { grid-template-columns: 1fr; gap: 32px; }
   .faq-contact { grid-template-columns: 1fr; gap: 48px; }
   .wiki-infobox { max-width: 360px; }
-  .block h2, .final h2 { font-size: 32px; line-height: 42px; }
+  .final h2 { font-size: 32px; line-height: 42px; }
   .feature { grid-template-columns: 1fr; gap: 32px; }
   .feature.flip > .shot { order: 0; }   /* 화면을 먼저, 설명은 아래 */
   .feature.flip { grid-template-columns: 1fr; }
@@ -543,9 +543,9 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   .menu-switch { display: block; }
   .top-tools { margin-left: auto; }
   .hero { padding-top: 40px; }
-  .hero h1 { font-size: 34px; line-height: 42px; }
-  html[lang="ja"] .hero h1 { font-size: 30px; line-height: 40px; }
-  .lead { font-size: 17px; line-height: 28px; }
+  .hero h1, .block:not(.final) h2 { font-size: 34px; line-height: 42px; }
+  html[lang="ja"] :is(.hero h1, .block:not(.final) h2) { font-size: 30px; line-height: 40px; }
+  .lead, .sub { font-size: 17px; line-height: 28px; }
   .acts .btn { flex: 0 1 auto; justify-content: center; }
   .acts .btn.icon { flex: 0 0 44px; }
   .wrap, .hero-wrap, .top .wrap { width: min(1120px, 100% - 24px); }
@@ -558,7 +558,7 @@ body.motion-ready .reveal.in-view { opacity: 1; transform: none; }
   .chapters button { font-size: 12px; line-height: 18px; }
   .chapters b { display: inline; }
   .block { padding: 56px 0; }
-  .block h2, .final h2 { font-size: 26px; line-height: 34px; }
+  .final h2 { font-size: 26px; line-height: 34px; }
   .block-head { align-items: center; margin-bottom: 32px; }
   .eyebrow { margin-bottom: 12px; }
   .sub { margin-top: 12px; }

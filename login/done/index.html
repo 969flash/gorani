@@ -40,18 +40,29 @@
 </main>
 <script>
 (function () {
-  var q = new URLSearchParams(location.search), ok = q.get("ok") === "1", fallback = q.get("fallback") === "1", lang = q.get("lang") === "ko" ? "ko" : "en";
+  var q = new URLSearchParams(location.search), ok = q.get("ok") === "1", fallback = q.get("fallback") === "1";
+  var lang = ["ko", "en", "ja", "zh", "es"].indexOf(q.get("lang")) >= 0 ? q.get("lang") : "en";   // 패널 언어(플러그인 다섯 언어)
   var host = q.get("h") || "";   // 로그인을 연 프로그램 — 플러그인이 h로 넘긴다. 없으면 /login/이 넘기기 직전에 이 탭에 적어 둔 것
   try { host = host || sessionStorage.getItem("gorani_login_host") || ""; } catch (e) {}
+  var name = { rhino: "Rhino", sketchup: "SketchUp", archicad: "Archicad" }[host];
   var back = {
     ko: { rhino: "Rhino로", sketchup: "SketchUp으로", archicad: "Archicad로" }[host] || "Gorani 패널로",
-    en: { rhino: "Rhino", sketchup: "SketchUp", archicad: "Archicad" }[host] || "the Gorani panel"
+    en: name || "the Gorani panel",
+    ja: name || "Goraniパネル",
+    zh: name ? " " + name + " " : " Gorani 面板",   // 중국어는 라틴 글자 앞뒤를 띄운다(홈과 같다)
+    es: name || "el panel de Gorani"
   }[lang];
   var T = {   // fallback — 로그인 쪽 고장이라 플러그인이 이번 고급을 열었다(계획 문서 '로그인에 기대지 않기', 문구는 패널 토스트와 같다)
     ko: fallback ? ["로그인 서버가 풀 뜯으러 갔습니다", "이번 고급은 그냥 열어 둡니다.\n" + back + " 돌아가 작업을 이어 가세요."]
       : ok ? ["로그인 완료", back + " 돌아가 작업을 이어 가세요.", "생성 기록 보기"] : ["로그인 실패", "Gorani 패널에서\n[Google 계정으로 로그인]을 다시 눌러 주세요."],
     en: fallback ? ["The sign-in server wandered off to graze", "Advanced is open this time.\nGo back to " + back + " to keep working."]
-      : ok ? ["You’re signed in", "Go back to " + back + " to keep working.", "View generation history"] : ["Sign-in failed", "Press [Sign in with Google]\nin the Gorani panel again."]
+      : ok ? ["You’re signed in", "Go back to " + back + " to keep working.", "View generation history"] : ["Sign-in failed", "Press [Sign in with Google]\nin the Gorani panel again."],
+    ja: fallback ? ["ログインサーバーが草を食べに出かけました", "今回は高度をそのまま開けておきます。\n" + back + "に戻って作業を続けてください。"]
+      : ok ? ["ログインしました", back + "に戻って作業を続けてください。", "生成履歴を見る"] : ["ログインできませんでした", "Goraniパネルで\n[Googleでログイン]をもう一度押してください。"],
+    zh: fallback ? ["登录服务器去吃草了", "这次高级功能先直接开放。\n请返回" + back + "继续工作。"]
+      : ok ? ["已登录", "请返回" + back + "继续工作。", "查看生成记录"] : ["登录失败", "请在 Gorani 面板中\n再次点击 [使用 Google 登录]。"],
+    es: fallback ? ["El servidor de inicio de sesión se fue a pastar", "Esta vez el modo Avanzado queda abierto.\nVuelve a " + back + " para seguir trabajando."]
+      : ok ? ["Sesión iniciada", "Vuelve a " + back + " para seguir trabajando.", "Ver historial de generación"] : ["No se pudo iniciar sesión", "Pulsa [Iniciar sesión con Google]\nen el panel de Gorani otra vez."]
   }[lang];
   document.documentElement.lang = lang;
   document.title = T[0] + " · Gorani";

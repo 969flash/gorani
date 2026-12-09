@@ -146,6 +146,8 @@ ok((await api("/__received"))[0]?.error === "service", "키 없음 → error=ser
 // 7. 영어 완료 화면(fallback)
 await go(SITE + "/login/done/?fallback=1&lang=en&h=sketchup");
 ok((await text("#title")) === "The sign-in server wandered off to graze" && (await text("#sub")).includes("SketchUp"), "완료 화면 영어(fallback=1)");
+await go(SITE + "/login/done/?ok=1&lang=zh&h=rhino");
+ok((await text("#title")) === "已登录" && (await text("#sub")).includes(" Rhino ") && (await js("document.getElementById('history').getAttribute('href')")).endsWith("?lang=zh"), "완료 화면 중국어(ok=1) — 생성 기록 보기도 중국어로");
 
 // 8. 플러그인 밖에서 열면 넘기지 않는다
 await go(SITE + "/");
@@ -184,6 +186,14 @@ await click(`#hist li[data-id="${A1}"] .open`);
 await waitFor("!!document.querySelector('#hist .detail')");
 const facts = await text("#hist .detail");
 ok(facts.includes("필지 1120011400102770017") && facts.includes("고급 모델") && facts.includes("다이어그램 3장") && facts.includes("지형 매끈"), "펼친 기록 — JSON 글(대상·3D 설정·2D)을 풀어 보임");
+await go(SITE + "/account/?lang=ja");   // 다섯 언어 — 일본어 글·날짜, 홈 링크도 일본어 홈으로
+await waitFor("document.querySelectorAll('#hist li[data-id]').length === 2");
+await click(`#hist li[data-id="${A1}"] .open`);
+await waitFor("!!document.querySelector('#hist .detail')");
+ok((await text("#h-history")) === "生成履歴" && (await js("document.documentElement.lang")) === "ja" && (await js("document.getElementById('home').getAttribute('href')")) === "../ja/"
+  && (await text("#hist .detail")).includes("区画 1120011400102770017") && /\d+年\d+月\d+日/.test(await text("#hist .detail")), "계정 페이지 일본어 — 제목·펼친 기록·날짜·홈 링크");
+await go(SITE + "/account/?lang=ko");
+await waitFor("document.querySelectorAll('#hist li[data-id]').length === 2");
 await click(`#hist li[data-id="${A1}"] .star`);
 await sleep(500);
 ok((await userDb()).history[A1].star === true, "즐겨찾기 → RTDB star");

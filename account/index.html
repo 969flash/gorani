@@ -237,9 +237,12 @@
   "use strict";
   var A = window.GoraniAccount;   // 배포 값·이 브라우저의 로그인·Firebase REST — assets/account.js
   var q = new URLSearchParams(location.search);
-  var asked = (q.get("lang") || navigator.language || "").slice(0, 2).toLowerCase();
-  var lang = asked === "ko" ? "ko" : "en";   // 계정·처리방침은 한·영(다른 언어는 영어 — account_plan '다국어')
-  var SITE_LANGS = ["ko", "en", "ja", "zh", "es"];
+  var SITE_LANGS = [["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "简体中文"], ["es", "Español"]];   // 사이트 언어 선택과 같은 다섯 언어·순서
+  var codes = SITE_LANGS.map(function (l) { return l[0]; });
+  // 언어 — 주소의 ?lang(홈 머리줄·플러그인·언어 메뉴가 붙인다), 없거나 모르는 값이면 브라우저 언어, 그것도 아니면 영어
+  var lang = [q.get("lang")].concat(navigator.languages || [navigator.language]).map(function (l) { return String(l || "").slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return codes.indexOf(l) >= 0; })[0] || "en";
+  var LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", es: "es-ES" }[lang];   // 날짜·숫자 형식
   var TOOLS = [   // 로그인이 있는 프로그램(Blender판은 스토어 약관상 로그인이 없다)
     { id: "rhino", name: "Rhino", logo: "../assets/logo-rhino.png" },
     { id: "sketchup", name: "SketchUp", logo: "../assets/logo-sketchup.png" },
@@ -307,28 +310,123 @@
       delBody: "Your account, connected programs and generation history are deleted right away and can’t be restored. Result files on your computer are not deleted.", deleted: "Your account was deleted.",
       reauth: "Sign in once more to delete your account.",
       privacy: "Privacy Policy", terms: "Terms", home: "Gorani home", privacyHref: "../en/privacy/", termsHref: "../en/terms/"
+    },
+    // 일본어·중국어·스페인어 — 용어는 플러그인 패널(scripts/i18n.json)·홈과 같게. 처리방침·약관은 한·영뿐이라 영어판으로 잇는다(홈 바닥글과 같다)
+    ja: {
+      title: "マイアカウント · Gorani", account: "アカウント", nav: [["install", "インストール"], ["usage", "使い方"], ["contact", "お問い合わせ"]], menu: "メニュー", pageNav: "ページ内", langPick: "言語", signIn: "ログイン", loading: "読み込み中…", fail: "読み込めませんでした。", retry: "再試行",
+      siTitle: "Goraniにログイン", siSub: "かんたん会員登録で、高度モデルと生成履歴を無料で使えます。",
+      fine: '続行すると<a href="../en/terms/" hreflang="en">利用規約</a>と<a href="../en/privacy/" hreflang="en">プライバシーポリシー</a>に同意したことになり、初めての方はそのまま登録されます。',
+      unready: "ログイン機能は準備中です。", gis: "Googleログインボタンを読み込めませんでした。広告ブロックやトラッキング防止の設定を確認してください。",
+      working: "ログインしています…", loginFail: "ログインできませんでした。もう一度お試しください。", busy: "試行回数が多すぎます。1分後にもう一度お試しください。",
+      expired: "ログインの有効期限が切れました。もう一度ログインしてください。", welcome: "会員登録が完了しました", signedIn: "ログインしました", net: "接続できませんでした。しばらくしてからもう一度お試しください。",
+      joined: "{0}に登録", logout: "ログアウト", loggedOut: "ログアウトしました",
+      history: "生成履歴", all: "すべて", tools: "3Dソフトウェア", starOnly: "お気に入り",
+      emptyAll: "まだ生成履歴がありません。", emptyAllSub: "Rhino・SketchUp・ArchicadのGoraniパネルでログインして3Dモデルを作成すると、ここに表示されます。",
+      emptyTool: "{0}で作成した履歴はありません。", emptyToolSub: "{0}のGoraniパネルでログインして3Dモデルを作成すると、ここに表示されます。",
+      emptyStar: "お気に入りの履歴はありません。", emptyStarSub: "履歴の☆ボタンを押すと、ここに表示されます。",
+      note: "結果ファイルは各PCに保存され、Goraniのウェブサイトでは最近の対象地300件の生成履歴を管理します。",
+      modes: { lots: "区画", area: "エリア", point: "地点" }, rect: "正方形・一辺 {0}", circle: "円・半径 {0}", adv: "高度モデル", basic: "基本モデル",
+      basemap: "{0} ベースマップ", sheets: "ダイアグラム {0}枚", tables: "調書",
+      fAddr: "住所", fTarget: "対象地", fRange: "範囲", fLevel: "レベル", fSettings: "3D設定", f2d: "2D資料", fMadeIn: "ソフトウェア", fMadeAt: "作成日時",
+      lots: "区画 {0}", lotsMore: "区画 {0} ほか{1}件", area: "自分で描いたエリア（頂点 {0}個）", point: "地図で選んだ地点", openMap: "地図で見る ↗", noAddr: "住所なし",
+      smooth: "地形 滑らか", step: "地形 階段状 {0} m", flat: "対象地を平坦化", minor: "小規模建物を含む", brep: "Brep形状", none: "—",
+      rename: "名前を変更", save: "保存", cancel: "キャンセル", star: "お気に入り", renamed: "名前を変更しました",
+      clearLabel: "生成履歴を削除", clearDesc: "このアカウントに保存された生成履歴をすべて削除します。", clearQ: "生成履歴{0}件をすべて削除しますか？",
+      clearBody: "PCの結果ファイルは削除されません。", cleared: "生成履歴を削除しました", del: "削除",
+      conn: "接続中のソフトウェア", connSub: "このアカウントでログインしたGoraniパネルの一覧です。使っていないPCは接続を解除してください。",
+      connEmpty: "接続中のソフトウェアはありません。Rhino・SketchUp・ArchicadのGoraniパネルで[Googleでログイン]を押してください。",
+      connMeta: "{0} · {1}に接続 · 最終確認 {2}", disconnect: "接続を解除", disconnectQ: "{0}の接続を解除しますか？",
+      disconnectBody: "そのPCのGoraniは次回の確認時にログアウトします。", disconnected: "接続を解除しました",
+      settings: "設定",
+      delLabel: "退会", delDesc: "会員情報・接続中のソフトウェア・生成履歴をすべて削除します。", delQ: "Goraniを退会しますか？",
+      delBody: "会員情報、接続中のソフトウェア、生成履歴はすぐに削除され、元に戻せません。PCの結果ファイルは削除されません。", deleted: "退会しました",
+      reauth: "退会するには、もう一度ログインしてください。",
+      privacy: "プライバシーポリシー", terms: "利用規約", home: "Goraniのホーム", privacyHref: "../en/privacy/", termsHref: "../en/terms/"
+    },
+    zh: {
+      title: "我的账户 · Gorani", account: "账户", nav: [["install", "安装"], ["usage", "使用方法"], ["contact", "联系"]], menu: "菜单", pageNav: "本页导航", langPick: "语言", signIn: "登录", loading: "正在加载…", fail: "无法加载。", retry: "重试",
+      siTitle: "登录 Gorani", siSub: "快速注册后，即可免费使用高级模型和生成记录。",
+      fine: '继续即表示你同意<a href="../en/terms/" hreflang="en">使用条款</a>和<a href="../en/privacy/" hreflang="en">隐私政策</a>，首次使用将直接注册。',
+      unready: "登录功能正在准备中。", gis: "无法加载 Google 登录按钮。请检查广告拦截或防跟踪设置。",
+      working: "正在登录…", loginFail: "无法登录。请重试。", busy: "尝试次数过多。请 1 分钟后再试。",
+      expired: "登录已过期。请重新登录。", welcome: "注册完成", signedIn: "已登录", net: "无法连接。请稍后再试。",
+      joined: "注册于 {0}", logout: "退出登录", loggedOut: "已退出登录",
+      history: "生成记录", all: "全部", tools: "3D软件", starOnly: "收藏",
+      emptyAll: "还没有生成记录。", emptyAllSub: "在 Rhino、SketchUp 或 Archicad 的 Gorani 面板中登录并生成 3D 模型后，记录会显示在这里。",
+      emptyTool: "还没有在 {0} 中生成的记录。", emptyToolSub: "在 {0} 的 Gorani 面板中登录并生成 3D 模型后，记录会显示在这里。",
+      emptyStar: "没有收藏的记录。", emptyStarSub: "点击记录的 ☆ 按钮后会显示在这里。",
+      note: "结果文件保存在各台电脑上，Gorani 网站管理最近 300 个场地的生成记录。",
+      modes: { lots: "地块", area: "区域", point: "地点" }, rect: "正方形，边长 {0}", circle: "圆形，半径 {0}", adv: "高级模型", basic: "基础模型",
+      basemap: "{0} 底图", sheets: "分析图 {0} 张", tables: "统计表",
+      fAddr: "地址", fTarget: "场地", fRange: "范围", fLevel: "级别", fSettings: "3D 设置", f2d: "2D资料", fMadeIn: "软件", fMadeAt: "生成时间",
+      lots: "地块 {0}", lotsMore: "地块 {0} 及另外 {1} 个", area: "自行绘制的区域（{0} 个顶点）", point: "在地图上选择的地点", openMap: "在地图中查看 ↗", noAddr: "无地址",
+      smooth: "地形平滑", step: "地形阶梯 {0} m", flat: "场地整平", minor: "包含小型建筑", brep: "Brep 几何", none: "—",
+      rename: "重命名", save: "保存", cancel: "取消", star: "收藏", renamed: "已重命名",
+      clearLabel: "删除生成记录", clearDesc: "删除此账户保存的全部生成记录。", clearQ: "要删除全部 {0} 条生成记录吗？",
+      clearBody: "电脑上的结果文件不会被删除。", cleared: "已删除生成记录", del: "删除",
+      conn: "已连接的软件", connSub: "使用此账户登录的 Gorani 面板列表。不再使用的电脑请断开连接。",
+      connEmpty: "没有已连接的软件。请在 Rhino、SketchUp 或 Archicad 的 Gorani 面板中点击 [使用 Google 登录]。",
+      connMeta: "{0} · {1}连接 · 最后确认 {2}", disconnect: "断开连接", disconnectQ: "要断开 {0} 的连接吗？",
+      disconnectBody: "该电脑上的 Gorani 将在下次确认时退出登录。", disconnected: "已断开连接",
+      settings: "设置",
+      delLabel: "注销账户", delDesc: "删除会员信息、已连接的软件和全部生成记录。", delQ: "要注销 Gorani 账户吗？",
+      delBody: "会员信息、已连接的软件和生成记录将立即删除，且无法恢复。电脑上的结果文件不会被删除。", deleted: "账户已注销",
+      reauth: "请再登录一次以注销账户。",
+      privacy: "隐私政策", terms: "使用条款", home: "Gorani 首页", privacyHref: "../en/privacy/", termsHref: "../en/terms/"
+    },
+    es: {
+      title: "Mi cuenta · Gorani", account: "Cuenta", nav: [["install", "Instalar"], ["usage", "Cómo usar"], ["contact", "Contacto"]], menu: "Menú", pageNav: "En esta página", langPick: "Idioma", signIn: "Acceder", loading: "Cargando…", fail: "No se pudo cargar tu cuenta.", retry: "Reintentar",
+      siTitle: "Iniciar sesión en Gorani", siSub: "Regístrate gratis para usar el modelo avanzado y el historial de generación.",
+      fine: 'Al continuar aceptas los <a href="../en/terms/" hreflang="en">Términos</a> y la <a href="../en/privacy/" hreflang="en">Política de privacidad</a>; si eres nuevo, te registras al momento.',
+      unready: "El inicio de sesión aún no está disponible.", gis: "No se pudo cargar el botón de inicio de sesión de Google. Revisa los bloqueadores de anuncios o de rastreo.",
+      working: "Iniciando sesión…", loginFail: "No se pudo iniciar sesión. Inténtalo de nuevo.", busy: "Demasiados intentos. Vuelve a intentarlo en un minuto.",
+      expired: "Tu sesión ha caducado. Vuelve a iniciar sesión.", welcome: "Registro completado", signedIn: "Sesión iniciada", net: "No se pudo conectar. Inténtalo de nuevo en un momento.",
+      joined: "Registrado el {0}", logout: "Cerrar sesión", loggedOut: "Sesión cerrada",
+      history: "Historial de generación", all: "Todos", tools: "Software 3D", starOnly: "Destacados",
+      emptyAll: "Aún no hay historial de generación.", emptyAllSub: "Inicia sesión en el panel de Gorani en Rhino, SketchUp o Archicad y genera un modelo 3D para verlo aquí.",
+      emptyTool: "Aún no hay nada generado en {0}.", emptyToolSub: "Inicia sesión en el panel de Gorani en {0} y genera un modelo 3D para verlo aquí.",
+      emptyStar: "No hay registros destacados.", emptyStarSub: "Pulsa ☆ en un registro para verlo aquí.",
+      note: "Los archivos de resultados se guardan en cada ordenador. El sitio web de Gorani guarda el historial de tus últimos 300 sitios.",
+      modes: { lots: "Parcela", area: "Área", point: "Punto" }, rect: "Cuadrado, {0} de lado", circle: "Círculo, {0} de radio", adv: "Modelo avanzado", basic: "Modelo básico",
+      basemap: "Plano base {0}", sheets: "{0} diagramas", tables: "tablas",
+      fAddr: "Dirección", fTarget: "Sitio", fRange: "Ámbito", fLevel: "Nivel", fSettings: "Ajustes 3D", f2d: "Material 2D", fMadeIn: "Software", fMadeAt: "Creado",
+      lots: "Parcela {0}", lotsMore: "Parcela {0} y {1} más", area: "Área dibujada ({0} vértices)", point: "Punto elegido en el mapa", openMap: "Ver en el mapa ↗", noAddr: "Sin dirección",
+      smooth: "Terreno suave", step: "Terreno escalonado {0} m", flat: "Sitio aplanado", minor: "Incluye edificios menores", brep: "Geometría Brep", none: "—",
+      rename: "Cambiar nombre", save: "Guardar", cancel: "Cancelar", star: "Destacar", renamed: "Nombre cambiado",
+      clearLabel: "Eliminar historial", clearDesc: "Elimina todo el historial de generación guardado en esta cuenta.", clearQ: "¿Eliminar los {0} registros del historial?",
+      clearBody: "Los archivos de resultados de tu ordenador no se eliminan.", cleared: "Historial eliminado", del: "Eliminar",
+      conn: "Software conectado", connSub: "Paneles de Gorani con sesión iniciada en esta cuenta. Desconecta los ordenadores que ya no uses.",
+      connEmpty: "No hay software conectado. Pulsa [Iniciar sesión con Google] en el panel de Gorani en Rhino, SketchUp o Archicad.",
+      connMeta: "{0} · conectado el {1} · última comprobación {2}", disconnect: "Desconectar", disconnectQ: "¿Desconectar {0}?",
+      disconnectBody: "Gorani cerrará la sesión en ese ordenador en la próxima comprobación.", disconnected: "Desconectado",
+      settings: "Ajustes",
+      delLabel: "Eliminar cuenta", delDesc: "Elimina tu cuenta, el software conectado y el historial de generación.", delQ: "¿Eliminar tu cuenta de Gorani?",
+      delBody: "Tu cuenta, el software conectado y el historial de generación se eliminan al momento y no se pueden recuperar. Los archivos de resultados de tu ordenador no se eliminan.", deleted: "Cuenta eliminada",
+      reauth: "Vuelve a iniciar sesión para eliminar tu cuenta.",
+      privacy: "Política de privacidad", terms: "Términos", home: "Inicio de Gorani", privacyHref: "../en/privacy/", termsHref: "../en/terms/"
     }
   }[lang];
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var fmt = function (s) { var args = [].slice.call(arguments, 1); return s.replace(/\{(\d)\}/g, function (_, i) { return args[i]; }); };
+  var num = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format;   // 개수·거리 — 언어별 소수점(1.5 km · 1,5 km)
   var toolOf = function (id) { return TOOLS.filter(function (t) { return t.id === id; })[0] || { id: id, name: id, logo: "" }; };
 
   // ── 글자·링크 ──
   document.documentElement.lang = lang;
   document.title = T.title;
-  $("home").href = SITE_LANGS.indexOf(asked) > 0 ? "../" + asked + "/" : lang === "ko" ? "../" : "../en/";
+  $("home").href = lang === "ko" ? "../" : "../" + lang + "/";
   $("home").setAttribute("aria-label", T.home);
   var navHtml = T.nav.map(function (n) { return '<a href="' + $("home").getAttribute("href") + "#" + n[0] + '">' + esc(n[1]) + "</a>"; }).join("");
   $("nav").innerHTML = navHtml;
   $("nav").setAttribute("aria-label", T.pageNav);
   $("menu-list").innerHTML = navHtml;
   $("menu").querySelector("summary").setAttribute("aria-label", T.menu);
-  // 머리줄 오른쪽 — 홈과 같은 계정·GitHub·언어 아이콘. 언어는 계정 페이지가 있는 한국어·영어(누를 때 지금 탭을 이어 간다)
+  // 머리줄 오른쪽 — 홈과 같은 계정·GitHub·언어 아이콘. 언어는 사이트와 같은 다섯(누를 때 지금 탭을 이어 간다)
   $("acct-icon").href = "?lang=" + lang;
   $("lang-switch").querySelector("summary").setAttribute("aria-label", T.langPick);
-  $("lang-menu").innerHTML = [["ko", "한국어"], ["en", "English"]].map(function (l) {
+  $("lang-menu").innerHTML = SITE_LANGS.map(function (l) {
     return '<a href="?lang=' + l[0] + '" hreflang="' + l[0] + '" lang="' + l[0] + '" role="menuitem"' + (l[0] === lang ? ' aria-current="page"' : "") + ">" + l[1] + "</a>";
   }).join("");
   $("lang-menu").addEventListener("click", function (e) { var a = e.target.closest("a"); if (a) a.href = "?lang=" + a.lang + location.hash; });
@@ -459,11 +557,11 @@
   }
 
   // ── 날짜 ──
-  var dayFmt = new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { month: "short", day: "numeric" });
-  var timeFmt = new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { hour: "numeric", minute: "2-digit" });
-  var fullFmt = new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
-  var dateFmt = new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { year: "numeric", month: "long", day: "numeric" });
-  var yearDayFmt = new Intl.DateTimeFormat(lang === "ko" ? "ko-KR" : "en-US", { year: "numeric", month: "short", day: "numeric" });
+  var dayFmt = new Intl.DateTimeFormat(LOCALE, { month: "short", day: "numeric" });
+  var timeFmt = new Intl.DateTimeFormat(LOCALE, { hour: "numeric", minute: "2-digit" });
+  var fullFmt = new Intl.DateTimeFormat(LOCALE, { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  var dateFmt = new Intl.DateTimeFormat(LOCALE, { year: "numeric", month: "long", day: "numeric" });
+  var yearDayFmt = new Intl.DateTimeFormat(LOCALE, { year: "numeric", month: "short", day: "numeric" });
   function parse(iso) { var d = new Date(iso); return isNaN(d) ? null : d; }
   function shortDay(iso) { var d = parse(iso); return d ? dayFmt.format(d) : T.none; }
   // 목록 오른쪽 날짜 — 오늘이면 시각, 올해면 월·일, 그 전이면 연도까지
@@ -472,20 +570,20 @@
     if (d.toDateString() === now.toDateString()) return timeFmt.format(d);
     return (d.getFullYear() === now.getFullYear() ? dayFmt : yearDayFmt).format(d);
   }
-  function meters(m) { return m >= 1000 ? (Math.round(m / 100) / 10) + " km" : Math.round(m) + " m"; }
+  function meters(m) { return m >= 1000 ? num(m / 1000) + " km" : num(Math.round(m)) + " m"; }
 
   // ── 기록 한 줄의 글 ──
   function rangeText(it) { return it.radius ? fmt(it.shape === "circle" ? T.circle : T.rect, meters(it.shape === "circle" ? it.radius : it.radius * 2)) : ""; }
   function targetText(it) {
     var t = it.target || {};
-    if (it.mode === "lots" && t.pnus && t.pnus.length) return t.pnus.length > 1 ? fmt(T.lotsMore, t.pnus[0], t.pnus.length - 1) : fmt(T.lots, t.pnus[0]);
-    if (it.mode === "area" && t.ring) return fmt(T.area, t.ring.length);
+    if (it.mode === "lots" && t.pnus && t.pnus.length) return t.pnus.length > 1 ? fmt(T.lotsMore, t.pnus[0], num(t.pnus.length - 1)) : fmt(T.lots, t.pnus[0]);
+    if (it.mode === "area" && t.ring) return fmt(T.area, num(t.ring.length));
     if (it.mode === "point") return T.point;
     return T.modes[it.mode] || T.none;
   }
   function settingsText(it) {
     var o = it.options || {}, out = [];
-    if ("terrain_step" in o) out.push(Number(o.terrain_step) > 0 ? fmt(T.step, o.terrain_step) : T.smooth);
+    if ("terrain_step" in o) out.push(Number(o.terrain_step) > 0 ? fmt(T.step, num(o.terrain_step)) : T.smooth);
     if (o.flatten_site === true) out.push(T.flat);
     if (o.include_minor_buildings === true) out.push(T.minor);
     if (o.geometry_type === "brep") out.push(T.brep);
@@ -494,13 +592,13 @@
   function out2dText(it) {
     var m = it.made_2d || {}, out = [];
     if (m.basemap) out.push(fmt(T.basemap, m.basemap));
-    if (Number(m.sheets) > 0) out.push(fmt(T.sheets, m.sheets));
+    if (Number(m.sheets) > 0) out.push(fmt(T.sheets, num(m.sheets)));
     if (m.tables === true) out.push(T.tables);
     return out.join(" · ");
   }
   function label(it) { return it.label || targetText(it); }
-  // 주소 — 페이지 언어 것, 없으면 다른 언어 것(플러그인이 {ko, en}으로 보낸다. 옛 기록은 글 하나)
-  function addressOf(it) { var a = it.address || ""; return typeof a === "string" ? a : a[lang] || a.ko || a.en || ""; }
+  // 주소 — 페이지 언어 것, 없으면 영어·한국어 것(플러그인이 {ko, en}으로 보낸다. 옛 기록은 글 하나)
+  function addressOf(it) { var a = it.address || ""; return typeof a === "string" ? a : a[lang] || a.en || a.ko || ""; }
 
   // ── 그리기 ──
   function visible() {
@@ -512,7 +610,7 @@
     $("tools").innerHTML = tabs.map(function (t) {
       var sel = t.id === S.tool;
       return '<button type="button" role="tab" id="tab-' + t.id + '" data-tool="' + t.id + '" aria-selected="' + sel + '" aria-controls="hist" tabindex="' + (sel ? 0 : -1) + '">'
-        + (t.logo ? '<img src="' + t.logo + '" alt="">' : "") + esc(t.name) + ' <span class="n">' + count(t.id) + "</span></button>";
+        + (t.logo ? '<img src="' + t.logo + '" alt="">' : "") + esc(t.name) + ' <span class="n">' + num(count(t.id)) + "</span></button>";
     }).join("");
     $("hist").setAttribute("aria-labelledby", "tab-" + S.tool);
     var sf = $("star-filter");
@@ -614,7 +712,7 @@
     A.loadGis(function () {
       gisReady = true;
       google.accounts.id.initialize({ client_id: A.clientId, callback: onCredential, auto_select: false, context: "signin" });
-      google.accounts.id.renderButton($("gbtn"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", locale: lang,
+      google.accounts.id.renderButton($("gbtn"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", locale: lang === "zh" ? "zh_CN" : lang,
         width: Math.min(400, $("gbtn").clientWidth || 320) });   // 카드 폭만큼(구글 버튼은 200~400px)
     }, function () { siMsg(T.gis, "err"); });
   }
@@ -689,7 +787,7 @@
     if (e.key === "Escape" && e.target.closest(".rename")) { S.editing = ""; renderList(); }
   });
   $("clear").addEventListener("click", function () {
-    ask({ title: fmt(T.clearQ, S.items.length), body: T.clearBody, ok: T.del, danger: true }).then(function (r) {
+    ask({ title: fmt(T.clearQ, num(S.items.length)), body: T.clearBody, ok: T.del, danger: true }).then(function (r) {
       if (!r.ok) return;
       call("history_delete", { all: true }).then(function () {
         S.items = []; S.open = {}; S.editing = "";

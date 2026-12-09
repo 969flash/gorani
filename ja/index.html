@@ -784,7 +784,11 @@
           </details>
           <details class="faq-item">
             <summary><h3>Grasshopperやほかのソフトは必要ですか？</h3></summary>
-            <p>いいえ。Rhino 7以降、SketchUp 2022以降、Blender 4.2以降のいずれかがあれば使えます。WindowsとmacOSで動作します。</p>
+            <p>いいえ。Rhino 7・8・9、SketchUp 2022以降、Blender 4.2以降、Archicad 27〜30のいずれかがあれば使えます。AutoCADでは2D図面を作ります。WindowsとmacOSで動作します。</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Rhino 9 でも動きますか？インストールしたのにパネルが開きません</h3></summary>
+            <p>はい。0.4.0 から対応しています。0.3.9 以前を Rhino 9 で実行すると、コマンドラインに <code>ImportError: bad magic number</code> と出てパネルが開きません。パネルが開かないときは、パッケージマネージャーで Gorani を検索し、インストールされているバージョンが 0.4.0 以降か確認してください。インストールや更新のあとは Rhino を再起動し、コマンドラインに <code>Gorani</code> と入力します。それでも開かない場合は、コマンドラインのエラーメッセージをコピーして下の<a href="#contact">お問い合わせ</a>から送ってください。</p>
           </details>
           <details class="faq-item">
             <summary><h3>Rhino 7 でも動きますか？</h3></summary>
@@ -792,7 +796,15 @@
           </details>
           <details class="faq-item">
             <summary><h3>Rhinoのパッケージマネージャーでインストールエラーが出た場合は？</h3></summary>
-            <p>インストールファイルを直接ダウンロードし、Rhinoのウィンドウにドラッグしてください。ファイルは上のインストール欄の「<a href="#install-help">インストールエラー？</a>」を開くとあります。学校や会社のPCでは、ファイアウォールがRhinoのインターネット接続を遮断し、<code>Failed to fetch packages</code> などのエラーがよく出ます。</p>
+            <p><code>Failed to fetch packages from source(s): https://yak.rhino3d.com</code> や <code>アクセス許可で禁じられた方法でソケットにアクセスしようとしました (yak.rhino3d.com:443)</code> というエラーは、学校や会社のファイアウォール、ウイルス対策ソフト、VPN、プロキシがRhinoのインターネット接続を遮断しているときに出ます。インストールファイルを直接ダウンロードし、Rhinoのウィンドウにドラッグしてください。ファイルは上のインストール欄の「<a href="#install-help">インストールエラー？</a>」を開くとあります。</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>自分の国（地域）でも使えますか？</h3></summary>
+            <p>はい。OpenStreetMapをもとに世界中で作れます。韓国、日本、アメリカ、オランダ、フランス、スイスなど一部の国は、より精密な国別データを使います。ポルトガルやスペインのように一覧にない国も、OpenStreetMapの建物・道路と公開標高データで作れます。建物の高さはOpenStreetMapの高さ・階数タグを使い、なければ既定値です。区画・用途地域の図面は韓国でのみ作れます。国ごとのデータソースは上の「<a href="#coverage">対応地域とデータソース</a>」で確認できます。</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>等高線（コンター）も作れますか？</h3></summary>
+            <p>はい。3D設定の「地形」で「階段状 1 m」「2 m」「5 m」のいずれかを選ぶと、等高線模型のように段ごとに平らな地形になります。既定の「滑らか」はつながった面です。2D資料では、韓国の対象地はベースマップ（.ai）に等高線レイヤーが入り、標高・勾配ダイアグラムはどの地域でも作れます。</p>
           </details>
           <details class="faq-item">
             <summary><h3>結果はどこに保存されますか？</h3></summary>

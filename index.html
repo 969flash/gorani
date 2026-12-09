@@ -784,7 +784,11 @@
           </details>
           <details class="faq-item">
             <summary><h3>Grasshopper나 다른 프로그램이 필요한가요?</h3></summary>
-            <p>아니요. Rhino 7 이상, SketchUp 2022 이상, Blender 4.2 이상 중 하나만 있으면 됩니다. Windows와 macOS에서 작동합니다.</p>
+            <p>아니요. Rhino 7·8·9, SketchUp 2022 이상, Blender 4.2 이상, Archicad 27~30 중 하나만 있으면 됩니다. AutoCAD에서는 2D 도면을 만듭니다. Windows와 macOS에서 작동합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Rhino 9에서도 되나요? 설치했는데 패널이 열리지 않아요</h3></summary>
+            <p>네. 0.4.0부터 됩니다. 0.3.9 이하를 Rhino 9에서 실행하면 명령창에 <code>ImportError: bad magic number</code> 오류가 나고 패널이 열리지 않습니다. 패널이 열리지 않으면 패키지 매니저에서 Gorani를 검색해 설치된 버전이 0.4.0 이상인지 확인하고, 설치나 업데이트 뒤에는 Rhino를 다시 시작한 다음 명령창에 <code>Gorani</code>를 입력해 주세요. 그래도 열리지 않으면 명령창의 오류 메시지를 복사해 아래 <a href="#contact">문의</a>로 보내 주세요.</p>
           </details>
           <details class="faq-item">
             <summary><h3>Rhino 7에서도 되나요?</h3></summary>
@@ -792,7 +796,15 @@
           </details>
           <details class="faq-item">
             <summary><h3>Rhino 패키지 매니저에서 설치 오류가 나면 어떻게 하나요?</h3></summary>
-            <p>설치 파일을 직접 받아 Rhino 창에 끌어다 놓으면 됩니다. 파일은 위 설치 칸의 ‘<a href="#install-help">설치 오류가 나나요?</a>’를 펼치면 있습니다. 학교나 회사 PC에서는 방화벽이 Rhino의 인터넷 연결을 막아 <code>Failed to fetch packages</code> 같은 오류가 자주 납니다.</p>
+            <p><code>Failed to fetch packages from source(s): https://yak.rhino3d.com</code>이나 <code>액세스 권한에 의해 숨겨진 소켓에 액세스를 시도했습니다 (yak.rhino3d.com:443)</code> 오류는 학교·회사 방화벽, 백신, VPN, 프록시가 Rhino의 인터넷 연결을 막아서 납니다. 이때는 설치 파일을 직접 받아 Rhino 창에 끌어다 놓으면 됩니다. 파일은 위 설치 칸의 ‘<a href="#install-help">설치 오류가 나나요?</a>’를 펼치면 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>해외 대상지도 만들 수 있나요?</h3></summary>
+            <p>네. OpenStreetMap을 기반으로 전 세계 어디서나 만듭니다. 국내와 일본, 미국, 네덜란드, 프랑스, 스위스 등 일부 나라는 더 정밀한 나라별 데이터를 씁니다. 포르투갈이나 스페인처럼 목록에 없는 나라도 OpenStreetMap 건물·도로와 공개 지형 자료로 만들고, 건물 높이는 OpenStreetMap의 높이·층수 정보를 씁니다(없으면 기본값). 필지·용도지역 도면은 국내에서만 만들 수 있습니다. 나라별 출처는 위 ‘<a href="#coverage">지원 지역과 데이터 출처</a>’에서 볼 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>등고선(콘타)도 만들 수 있나요?</h3></summary>
+            <p>네. 3D 설정의 ‘지형’에서 ‘계단 1 m’, ‘2 m’, ‘5 m’ 중 하나를 고르면 등고 모형처럼 단마다 평평한 지형을 만듭니다. 기본값 ‘매끈하게’는 이어진 면입니다. 2D 자료에서는 국내 대상지의 베이스맵(.ai)에 등고선 레이어가 들어가고, 표고·경사 다이어그램은 해외에서도 만들 수 있습니다.</p>
           </details>
           <details class="faq-item">
             <summary><h3>결과물은 어디에 저장되나요?</h3></summary>

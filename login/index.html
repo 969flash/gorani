@@ -68,7 +68,7 @@
   var HOSTS = ["rhino", "sketchup", "archicad"];
 
   var q = new URLSearchParams(location.search);
-  var lang = q.get("lang") === "ko" ? "ko" : "en";   // 패널 언어 — 한국어 밖은 영어(처리방침·약관이 한·영)
+  var lang = ["ko", "en", "ja", "zh", "es"].indexOf(q.get("lang")) >= 0 ? q.get("lang") : "en";   // 패널 언어(플러그인 다섯 언어). 처리방침·약관은 한·영뿐이라 일·중·스페인어는 영어판으로 잇는다
   var T = {
     ko: { title: "Gorani 로그인", sub: "구글 계정으로 로그인하면\nGorani 플러그인으로 돌아갑니다.", cont: "이 계정으로 계속", or: "또는",
       fine: '계속하면 <a href="../terms/">이용약관</a>과 <a href="../privacy/">개인정보 처리방침</a>에 동의하며, 처음이면 바로 가입됩니다.',
@@ -77,7 +77,19 @@
     en: { title: "Sign in to Gorani", sub: "Sign in with your Google account\nand return to the Gorani plugin.", cont: "Continue with this account", or: "or",
       fine: 'By continuing you agree to the <a href="../en/terms/">Terms</a> and <a href="../en/privacy/">Privacy Policy</a>, and new users are signed up right away.',
       badTitle: "Invalid link", bad: "Press [Sign in with Google]\nin the Gorani panel again.",
-      working: "Signing in…", back: "Returning to Gorani…", fail: "Could not sign in. Please try again." }
+      working: "Signing in…", back: "Returning to Gorani…", fail: "Could not sign in. Please try again." },
+    ja: { title: "Goraniにログイン", sub: "Googleアカウントでログインすると\nGoraniプラグインに戻ります。", cont: "このアカウントで続行", or: "または",
+      fine: '続行すると<a href="../en/terms/" hreflang="en">利用規約</a>と<a href="../en/privacy/" hreflang="en">プライバシーポリシー</a>に同意したことになり、初めての方はそのまま登録されます。',
+      badTitle: "無効なリンク", bad: "Goraniパネルで\n[Googleでログイン]をもう一度押してください。",
+      working: "ログインしています…", back: "Goraniに戻っています…", fail: "ログインできませんでした。もう一度お試しください。" },
+    zh: { title: "登录 Gorani", sub: "使用 Google 账户登录后\n将返回 Gorani 插件。", cont: "使用此账户继续", or: "或",
+      fine: '继续即表示你同意<a href="../en/terms/" hreflang="en">使用条款</a>和<a href="../en/privacy/" hreflang="en">隐私政策</a>，首次使用将直接注册。',
+      badTitle: "链接无效", bad: "请在 Gorani 面板中\n再次点击 [使用 Google 登录]。",
+      working: "正在登录…", back: "正在返回 Gorani…", fail: "无法登录。请重试。" },
+    es: { title: "Iniciar sesión en Gorani", sub: "Inicia sesión con tu cuenta de Google\ny vuelve al plugin de Gorani.", cont: "Continuar con esta cuenta", or: "o",
+      fine: 'Al continuar aceptas los <a href="../en/terms/" hreflang="en">Términos</a> y la <a href="../en/privacy/" hreflang="en">Política de privacidad</a>; si eres nuevo, te registras al momento.',
+      badTitle: "Enlace no válido", bad: "Pulsa [Iniciar sesión con Google]\nen el panel de Gorani otra vez.",
+      working: "Iniciando sesión…", back: "Volviendo a Gorani…", fail: "No se pudo iniciar sesión. Inténtalo de nuevo." }
   }[lang];
   document.documentElement.lang = lang;
   document.title = T.title;
@@ -158,7 +170,7 @@
     var g = document.createElement("div"); g.className = "gis"; acts.appendChild(g);
     if (!(window.google && google.accounts && google.accounts.id)) return broken();
     google.accounts.id.initialize({ client_id: A.clientId, callback: onCredential, auto_select: false, context: "signin" });
-    google.accounts.id.renderButton(g, { theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", locale: lang,
+    google.accounts.id.renderButton(g, { theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", locale: lang === "zh" ? "zh_CN" : lang,
       width: Math.min(400, g.clientWidth || 320) });   // 카드 폭만큼(구글 버튼은 200~400px)
   }
 

@@ -784,7 +784,11 @@
           </details>
           <details class="faq-item">
             <summary><h3>Do I need Grasshopper or other software?</h3></summary>
-            <p>No. You only need Rhino 7+, SketchUp 2022+ or Blender 4.2+, on Windows or macOS.</p>
+            <p>No. You only need Rhino 7, 8 or 9, SketchUp 2022+, Blender 4.2+ or Archicad 27–30, on Windows or macOS. In AutoCAD, Gorani makes a 2D drawing.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Does it work in Rhino 9? I installed it, but the panel doesn’t open</h3></summary>
+            <p>Yes, from version 0.4.0. Version 0.3.9 and earlier show <code>ImportError: bad magic number</code> in the Rhino 9 command line, and the panel doesn’t open. If the panel doesn’t open, search for Gorani in Package Manager and check that the installed version is 0.4.0 or later. After installing or updating, restart Rhino and type <code>Gorani</code> in the command line. If it still doesn’t open, copy the error message from the command line and send it through the <a href="#contact">contact form</a> below.</p>
           </details>
           <details class="faq-item">
             <summary><h3>Does it work in Rhino 7?</h3></summary>
@@ -792,7 +796,15 @@
           </details>
           <details class="faq-item">
             <summary><h3>What if Rhino’s Package Manager shows an install error?</h3></summary>
-            <p>Download the install file and drag it onto the Rhino window. The files are under “<a href="#install-help">Install error?</a>” in the install section above. On school and office PCs, a firewall often blocks Rhino’s internet access and causes errors like <code>Failed to fetch packages</code>.</p>
+            <p>Errors like <code>Failed to fetch packages from source(s): https://yak.rhino3d.com</code> or <code>An attempt was made to access a socket in a way forbidden by its access permissions (yak.rhino3d.com:443)</code> mean that a school or office firewall, antivirus, VPN or proxy is blocking Rhino’s internet access. Download the install file and drag it onto the Rhino window instead. The files are under “<a href="#install-help">Install error?</a>” in the install section above.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Does it work in my country?</h3></summary>
+            <p>Yes. Gorani works worldwide on top of OpenStreetMap. South Korea, Japan, the United States, the Netherlands, France, Switzerland and a few other countries use more detailed national data. Countries not on the list, such as Portugal and Spain, are built from OpenStreetMap buildings and roads with public terrain data, and building heights come from OpenStreetMap height and level tags (a default value when missing). Parcel and zoning drawings are available only in South Korea. See “<a href="#coverage">Coverage and data sources</a>” above for each country’s sources.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Can it make contours?</h3></summary>
+            <p>Yes. In 3D settings, set Terrain to Steps 1 m, 2 m or 5 m for flat terraces, like a contour model. The default, Smooth, is a continuous surface. For 2D, sites in South Korea get a contour layer in the basemap (.ai), and the Elevation and Slope diagrams work anywhere.</p>
           </details>
           <details class="faq-item">
             <summary><h3>Where are the results saved?</h3></summary>

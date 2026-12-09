@@ -784,7 +784,11 @@
           </details>
           <details class="faq-item">
             <summary><h3>需要 Grasshopper 或其他软件吗？</h3></summary>
-            <p>不需要。只要有 Rhino 7 及以上、SketchUp 2022 及以上或 Blender 4.2 及以上中的一个即可，支持 Windows 和 macOS。</p>
+            <p>不需要。只要有 Rhino 7 至 9、SketchUp 2022 及以上、Blender 4.2 及以上或 Archicad 27–30 中的一个即可。在 AutoCAD 中生成二维图纸。支持 Windows 和 macOS。</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Rhino 9 能用吗？安装后面板打不开</h3></summary>
+            <p>可以，0.4.0 起支持。0.3.9 及更早版本在 Rhino 9 中运行时，命令行会显示 <code>ImportError: bad magic number</code>，面板无法打开。面板打不开时，请在 Package Manager 中搜索 Gorani，确认已安装的版本为 0.4.0 或以上。安装或更新后请重启 Rhino，再在命令行中输入 <code>Gorani</code>。如果仍然打不开，请复制命令行中的错误信息，通过下方的<a href="#contact">联系表单</a>发送给我们。</p>
           </details>
           <details class="faq-item">
             <summary><h3>Rhino 7 能用吗？</h3></summary>
@@ -792,7 +796,15 @@
           </details>
           <details class="faq-item">
             <summary><h3>用 Rhino 的 Package Manager 安装出错怎么办？</h3></summary>
-            <p>直接下载安装文件，拖到 Rhino 窗口中即可。文件在上方安装区的“<a href="#install-help">安装出错？</a>”里，展开即可看到。在学校或公司的电脑上，防火墙常会阻止 Rhino 联网，出现 <code>Failed to fetch packages</code> 等错误。</p>
+            <p>出现 <code>Failed to fetch packages from source(s): https://yak.rhino3d.com</code> 或 <code>以一种访问权限不允许的方式做了一个访问套接字的尝试 (yak.rhino3d.com:443)</code> 等错误，是因为学校或公司的防火墙、杀毒软件、VPN 或代理阻止了 Rhino 联网。请直接下载安装文件，拖到 Rhino 窗口中即可。文件在上方安装区的“<a href="#install-help">安装出错？</a>”里，展开即可看到。</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>我所在的国家（地区）能用吗？</h3></summary>
+            <p>可以。Gorani 基于 OpenStreetMap，全球任何地方都能生成。韩国、日本、美国、荷兰、法国、瑞士等部分国家使用更精确的各国数据。葡萄牙、西班牙等不在列表中的国家，也可以用 OpenStreetMap 的建筑、道路和公开地形数据生成，建筑高度使用 OpenStreetMap 的高度/楼层标签，缺失时使用默认值。地块、用地分区图纸只能在韩国生成。各国数据来源见上方的“<a href="#coverage">支持地区与数据来源</a>”。</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>能生成等高线吗？</h3></summary>
+            <p>可以。在 3D 设置的“地形”中选择“阶梯 1 m”“2 m”或“5 m”，地形会像等高线模型一样逐级平整。默认的“平滑”是连续的曲面。2D资料中，韩国场地的底图（.ai）带有等高线图层，高程、坡度分析图在任何地区都能生成。</p>
           </details>
           <details class="faq-item">
             <summary><h3>结果保存在哪里？</h3></summary>

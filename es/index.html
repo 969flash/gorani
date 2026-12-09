@@ -784,7 +784,11 @@
           </details>
           <details class="faq-item">
             <summary><h3>¿Necesito Grasshopper u otro programa?</h3></summary>
-            <p>No. Solo necesitas Rhino 7 o posterior, SketchUp 2022 o posterior, o Blender 4.2 o posterior, en Windows o macOS.</p>
+            <p>No. Solo necesitas Rhino 7, 8 o 9, SketchUp 2022 o posterior, Blender 4.2 o posterior, o Archicad 27–30, en Windows o macOS. En AutoCAD, Gorani genera un plano 2D.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>¿Funciona en Rhino 9? Lo instalé, pero el panel no se abre</h3></summary>
+            <p>Sí, desde la versión 0.4.0. Con la 0.3.9 o anteriores, Rhino 9 muestra <code>ImportError: bad magic number</code> en la línea de comandos y el panel no se abre. Si el panel no se abre, busca Gorani en el Package Manager y comprueba que la versión instalada sea la 0.4.0 o posterior. Después de instalar o actualizar, reinicia Rhino y escribe <code>Gorani</code> en la línea de comandos. Si sigue sin abrirse, copia el mensaje de error de la línea de comandos y envíalo con el <a href="#contact">formulario de contacto</a> de abajo.</p>
           </details>
           <details class="faq-item">
             <summary><h3>¿Funciona en Rhino 7?</h3></summary>
@@ -792,7 +796,15 @@
           </details>
           <details class="faq-item">
             <summary><h3>¿Qué hago si el Package Manager de Rhino da un error al instalar?</h3></summary>
-            <p>Descarga el archivo de instalación y arrástralo a la ventana de Rhino. Los archivos están en «<a href="#install-help">¿Error al instalar?</a>», en la sección de instalación de arriba. En PCs de escuelas y oficinas, un firewall suele bloquear la conexión de Rhino a internet y causa errores como <code>Failed to fetch packages</code>.</p>
+            <p>Errores como <code>Failed to fetch packages from source(s): https://yak.rhino3d.com</code> o <code>Se intentó obtener acceso a un socket de una manera prohibida por sus permisos de acceso (yak.rhino3d.com:443)</code> aparecen cuando el firewall de la escuela o la oficina, un antivirus, una VPN o un proxy bloquea la conexión de Rhino a internet. Descarga el archivo de instalación y arrástralo a la ventana de Rhino. Los archivos están en «<a href="#install-help">¿Error al instalar?</a>», en la sección de instalación de arriba.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>¿Funciona en mi país?</h3></summary>
+            <p>Sí. Gorani funciona en todo el mundo gracias a OpenStreetMap. Corea del Sur, Japón, Estados Unidos, Países Bajos, Francia, Suiza y algunos otros países usan datos nacionales más detallados. Los países que no están en la lista, como Portugal y España, se generan con edificios y calles de OpenStreetMap y datos públicos de terreno; la altura de los edificios sale de las etiquetas de altura y niveles de OpenStreetMap (valor predeterminado si faltan). Los planos de parcelas y zonificación solo están disponibles en Corea del Sur. Consulta las fuentes de cada país en «<a href="#coverage">Cobertura y fuentes de datos</a>», arriba.</p>
+          </details>
+          <details class="faq-item">
+            <summary><h3>¿Puede generar curvas de nivel?</h3></summary>
+            <p>Sí. En Ajustes 3D, elige Escalón 1 m, 2 m o 5 m en Terreno para obtener terrazas planas, como una maqueta de curvas de nivel. La opción predeterminada, Suave, es una superficie continua. En el material 2D, los sitios en Corea del Sur llevan una capa de curvas de nivel en el plano base (.ai), y los diagramas de Elevación y Pendiente se pueden hacer en cualquier lugar.</p>
           </details>
           <details class="faq-item">
             <summary><h3>¿Dónde se guardan los resultados?</h3></summary>
